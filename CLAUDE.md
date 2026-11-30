@@ -88,13 +88,34 @@ Finished:
   from landing Survivor button + Trapper nav slots 1 and 3.
 - case-study.html is currently EMPTY and every footer links to it.
 
-Next (in order), trapper page during/after class:
-1. Section bars: style <summary> (bg image, h3 size).
-2. Section bodies: section-bg.png, padding.
-3. Size videos + power images (width 100% + max-width).
-4. .name under h1; orb labels small/light.
-5. Mobile pass (sidebar has no phone CSS).
-6. case-study.html from case-study-notes.md. Check live on Pages.
+**Session 5 (2026-11-30, before class)**
+Finished:
+- Stats <details open>. Section bars (--title-bg) + subtopic boxes
+  (--section-bg on details > div), bar + box touch, max-width 80em.
+- Mobile pass: Trapper = fixed dimmed bg (opacity .25, 1 on desktop);
+  nav = fixed bottom bar (--nav-bg-mobile), flyout opens upward;
+  desktop cancels with bottom: auto / transform: none / ul block.
+- Videos + power imgs sized; stats rows (ul.stats, flex per li).
+- Text: h1/h2/h3 with layered text-shadow, .title wrapper
+  (inline-flex, name right-aligned), header centered, intro 20em.
+- Icons: dark drop-shadow default, --glow on hover; sidebar hover
+  = red + black double drop-shadow + brightness.
+- case-study.html WRITTEN (user's own words) + links to
+  case-study-notes.md on GitHub.
+- Last-resort nav applied: landing Killer → killer-trapper; Survivor
+  + killer-home slots locked (-locked images, "Coming Soon" alts)
+  on index, killer-trapper, case-study.
+- Backslash paths fixed (icons/k-info, k-important).
+
+Half-done / next:
+1. Mobile flyout tiny: fix written in field-guide/mobile-nav-fix.md
+   (not applied yet).
+2. alt=" " (space) on tips icons → alt="" (lines ~203/232/274).
+3. Title bar vs box widths: re-export both with no side transparency.
+4. Video frame (showcase-border.png) over videos.
+5. Home pages: wrap h4+p in <div>, real content, then unlock links.
+6. Tidy: merge duplicate `section summary h3` rules; Shift+Alt+F;
+   delete trapper-css-rundown.md / mobile-nav-fix.md when done.
 
 Decisions / notes:
 - Cocogoose font: images ONLY (license forbids sharing the font
@@ -126,3 +147,6 @@ end of each session and add new items):
 - Esc: dismiss a suggestion
 - Type a tag, then Enter right away: cursor lands between open
   and close tags
+- Ctrl+Shift+M (Firefox): Responsive Design Mode (phone sizes)
+- Ctrl+F with the `{` (e.g. `section summary {`) jumps to the exact
+  rule

@@ -72,20 +72,53 @@ footer a {
   padding-top: 2em; /*moving the nav down a little*/
 }
 h1 {
-  font-size: 2.5em;
+font-size: 4.5em;
+font-weight: 900;                 /* heaviest Roboto Condensed */
+text-transform: uppercase;
+color: white;
+text-shadow:
+  -0.03em 0.03em 0 black,         /* tight black edge */
+  -0.06em 0.06em 0 var(--glow);   /* red offset behind it */
   line-height: 1.1; /* unitless! tighter for big headings */
 }
 .name {
   font-size: 1.25em; /* beats "header p" because a class is stronger */
-  font-weight: 300; /* light */
+
   margin-top: 0; /* hugs the h1 */
+  display: inline-block;            /* black box hugs the text */
+background-color: black;
+padding: 0 0.3em;
+text-transform: uppercase;
+font-weight: 500;
+box-shadow: -0.1em 0.1em 0 var(--glow);   /* red offset under the box */
 }
 h2 {
   text-transform: uppercase;
+  text-align: center;
+font-size: 2.5em;
+font-weight: 400;                 /* thin */
+text-shadow:
+  -0.04em 0.04em 0 var(--glow),        /* 1st: tight red (on top) */
+  -0.06em 0.06em 0.08em black,       /* 2nd: bigger + soft black, behind and around it */
+    0 0 0.4em black;
 }
 section summary h3 {
-  font-size: 1.25em;
+  font-size: 1.5em;
   text-transform: uppercase;
+  font-weight: 800;
+text-shadow:
+  -0.03em 0.03em 0 black,         /* tight black edge */
+  -0.06em 0.06em 0 var(--glow);   /* red offset behind it */
+}
+.title {
+  display: inline-flex;      /* shrinks to the h1's width */
+  flex-direction: column;    /* h1 on top, name below */
+  align-items: flex-end;     /* both line up on the RIGHT edge */
+}
+header > p {
+  max-width: 25em;        /* shorter lines = it wraps sooner; tweak */
+  margin-inline: auto;    /* centers the box */
+  text-align: center;     /* centers the lines inside it */
 }
 details h4 {
   font-size: 1.1em;
@@ -95,6 +128,9 @@ details h4 {
   font-size: 0.75em; /* small labels */
   font-weight: 300;
   text-decoration: none; /* no underline */
+  display: block;              /* links are inline by default; block lets text-align work */
+text-align: center;          /* label centered */
+text-transform: uppercase;   /* ALL CAPS */
 }
 /* ========== 4. REGIONS (in page order) ========== */
 body {
@@ -143,6 +179,9 @@ footer {
   position: relative; /* needed for z-index */
   z-index: 1; /* text above Trapper */
 }
+header {
+  text-align: center;   /* centers the inline-flex .title (and the intro text) */
+}
 section {
   max-width: 80em; /* cap on wide screens; tweak */
   margin-inline: auto; /* center it in the content area (optional) */
@@ -151,7 +190,7 @@ section summary {
   background-image: var(--title-bg);
   background-size: 100% 100%; /*makes image fill the title bar */
   background-repeat: no-repeat;
-  padding: 0.5em 1em; /* gives spacing around the h3 info */
+  padding: 0.75em 2.5em;  /* gives spacing around the h3 info */
   cursor: pointer; /* show shand icon, so it makes it obvious that its clickable */
   list-style: none; /*hides the carrot from the list style */
 }
@@ -166,6 +205,7 @@ section summary h3 {
 }
 .sub-nav img {
   width: 3em; /* Size of sub-nav orbs*/
+  margin-inline: auto;         /* orb centered above its label */
 }
 header h1 img {
   margin-inline: auto;
@@ -255,6 +295,36 @@ a:hover img,
 a:focus-visible img,
 summary:hover img {
 filter: drop-shadow(-0.05em 0.15em 0.05em var(--glow));    /* side-colored glow */
+}
+a {
+  color: var(--text);                  /* no default blue/purple */
+  text-decoration-color: var(--glow);  /* underline in the side color */
+  text-underline-offset: 0.2em;        /* underline sits a bit lower = cleaner */
+}
+a:hover,
+a:focus-visible {
+  color: var(--glow);                  /* text lights up on hover */
+}
+details p,
+details li {
+  line-height: 1.5;                    /* unitless! easier reading in the boxes */
+  margin-bottom: 0.5em;                /* breathing room between bullets */
+}
+strong {
+  color: var(--glow);                  /* BUFF / BONUS / WARNING pop in red */
+}
+.sidebar a:hover img,
+.sidebar a:focus-visible img,
+.sidebar summary:hover img {
+  filter:
+    drop-shadow(-0.05em 0.1em 0 var(--glow))           /* 1st: tight red, hugs the icon */
+    drop-shadow(-0.05em 0.1em 0.05em hsl(0 0% 0%)) brightness(1.3);    /* 2nd: black, outside the red */
+}
+.sidebar summary {
+  list-style: none;   /* hide the ▶/▼ on the machete too */
+}
+summary::-webkit-details-marker {
+  display: none;
 }
 /* ========== 6. UTILITIES ========== */
 /* .sr-only, .rainbow ... */
