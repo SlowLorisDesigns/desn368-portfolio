@@ -121,6 +121,12 @@ Finished:
    <li>Backwater Swamp <ul><li>...</li></ul></li>
    (User always gets these flipped; walk through it.)
 4. Optional: split Maps into one <div> per <h4> (drop the <br>).
+5. FIX MOBILE NAV (cause FOUND 11-30): extra `}` on style.css
+   line ~393 (right after the desktop `.sidebar nav` rule) closes
+   the 64em @media early, so ul block / img 70% / killer-select /
+   margin-left leak onto phones, and the 120em query gets dropped.
+   Fix = delete that one `}`. Then Ctrl+Shift+R and check phone,
+   iPad, desktop in Ctrl+Shift+M. (Teacher saw this in class.)
 
 Done in class 11-30 (desktop): .tips icons inline; details
 name="trapper" accordion; desktop nav pill sized in vh (width
@@ -173,3 +179,5 @@ end of each session and add new items):
 - Ctrl+Shift+M (Firefox): Responsive Design Mode (phone sizes)
 - Ctrl+F with the `{` (e.g. `section summary {`) jumps to the exact
   rule
+- Ctrl+Shift+R (or Ctrl+F5): forced browser refresh, skips the
+  cache (do this first when a CSS change "didn't work")

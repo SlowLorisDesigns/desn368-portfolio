@@ -390,7 +390,7 @@ summary::-webkit-details-marker {
   top: auto;              /* cancel top: 50% */
   transform: none;        /* cancel the centering shift */
 }
-  }
+
   .sidebar nav > ul {
     display: block; /*swap icons back to stacked for nav on desktop */
   }
