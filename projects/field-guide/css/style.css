@@ -72,7 +72,7 @@ footer a {
   padding-top: 2em; /*moving the nav down a little*/
 }
 h1 {
-font-size: 4.5em;
+font-size: 5.5em;
 font-weight: 900;                 /* heaviest Roboto Condensed */
 text-transform: uppercase;
 color: white;
@@ -82,7 +82,7 @@ text-shadow:
   line-height: 1.1; /* unitless! tighter for big headings */
 }
 .name {
-  font-size: 1.25em; /* beats "header p" because a class is stronger */
+  font-size: 1.5em; /* beats "header p" because a class is stronger */
 
   margin-top: 0; /* hugs the h1 */
   display: inline-block;            /* black box hugs the text */
@@ -95,7 +95,7 @@ box-shadow: -0.1em 0.1em 0 var(--glow);   /* red offset under the box */
 h2 {
   text-transform: uppercase;
   text-align: center;
-font-size: 2.5em;
+font-size: 3.7em;
 font-weight: 400;                 /* thin */
 text-shadow:
   -0.04em 0.04em 0 var(--glow),        /* 1st: tight red (on top) */
@@ -103,12 +103,22 @@ text-shadow:
     0 0 0.4em black;
 }
 section summary h3 {
-  font-size: 1.5em;
+  font-size: 2em;
   text-transform: uppercase;
   font-weight: 800;
 text-shadow:
   -0.03em 0.03em 0 black,         /* tight black edge */
   -0.06em 0.06em 0 var(--glow);   /* red offset behind it */
+}
+h4 {
+  text-transform: uppercase;
+  text-align: left;
+font-size: 1.5em;
+font-weight: 600;                 /* thin */
+text-shadow:
+  -0.04em 0.04em 0 var(--glow),        /* 1st: tight red (on top) */
+  -0.06em 0.06em 0.08em black,       /* 2nd: bigger + soft black, behind and around it */
+    0 0 0.4em black;
 }
 .title {
   display: inline-flex;      /* shrinks to the h1's width */
@@ -229,9 +239,12 @@ header h1 img {
   width: 48%; /*keeps it looking like it's max-width depending on screen size*/
 }
 .tips {
-  max-width: 1.5em; /*the max width an info or warning icon can be*/
-  width: 70%;
+  display: inline;         /* sits in the line, like a word */
+  vertical-align: middle;  /* lines up with the middle of the text */
+  width: 1.5em;            /* icon size */
+  margin-right: 0.3em;     /* small gap before "BUFF:" */
 }
+
 .sidebar nav {
   position: fixed; /* stays on screen while scrolling */
   bottom: 0; /* pinned to the bottom edge */
@@ -258,6 +271,9 @@ header h1 img {
   left: 50%; /* makes it start at machetes middle*/
   transform: translateX(-50%); /* shifts back half width making it center */
   width: 6em;
+}
+.killer-select li + li {
+  margin-top: -0.3em;   /* overlap the soft edges a little */
 }
 details > div {
   padding: 1.5em; /* keeps text from touching the edges*/
@@ -306,9 +322,13 @@ a:focus-visible {
   color: var(--glow);                  /* text lights up on hover */
 }
 details p,
-details li {
+ {
   line-height: 1.5;                    /* unitless! easier reading in the boxes */
   margin-bottom: 0.5em;                /* breathing room between bullets */
+}
+details > div li {
+  line-height: 1.1;
+  margin-bottom: 0.1em;
 }
 strong {
   color: var(--glow);                  /* BUFF / BONUS / WARNING pop in red */
@@ -358,17 +378,18 @@ summary::-webkit-details-marker {
     left: 0; /* line both up on the left edge */
     opacity: 1; /*full brightness on pc*/
   }
-  .sidebar nav {
-    background-image: var(--nav-bg);
-    background-size: 100% 100%;
-    background-repeat: no-repeat; /*no tiling*/
-    opacity: 0.7;
-    width: 7em;
-    top: 50%; /* pulls it half way down the page*/
-    transform: translateY(-50%); /* pulls it up another half its height */
-    position: absolute;
-    left: 1.5em;
-    bottom: auto; /* cancel the phone's bottom: 0 */
+   .sidebar nav {
+  background-image: var(--nav-bg);
+  background-size: 100% 100%;
+  background-repeat: no-repeat;
+  opacity: 0.7;
+  width: 15vh;            /* scales WITH Trapper (he's 95vh) */
+  position: absolute;
+  left: 4.5em;
+  bottom: 5vh;            /* build up from his feet, not the middle */
+  top: auto;              /* cancel top: 50% */
+  transform: none;        /* cancel the centering shift */
+}
   }
   .sidebar nav > ul {
     display: block; /*swap icons back to stacked for nav on desktop */

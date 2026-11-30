@@ -107,6 +107,29 @@ Finished:
   on index, killer-trapper, case-study.
 - Backslash paths fixed (icons/k-info, k-important).
 
+**⭐ START HERE next session (user asked for these reminders):**
+1. FIGMA: re-export the section backgrounds (k-section-bg.png +
+   s-section-bg.png) WITHOUT the baked-in border. Why: with
+   background-size 100% 100% the border stretches with the box,
+   so on long boxes (Maps) it gets ~75px thick and text runs
+   over it. While in Figma, also fix the title bar/box widths
+   (item 3 below).
+2. CSS: add a real `border` on `details > div` (em width, use
+   var(--glow) or a per-side color so it stays themed).
+3. HTML: fix the ul/li nesting in Maps (and check other sections).
+   Nested <ul> must go INSIDE the <li>, before its </li>:
+   <li>Backwater Swamp <ul><li>...</li></ul></li>
+   (User always gets these flipped; walk through it.)
+4. Optional: split Maps into one <div> per <h4> (drop the <br>).
+
+Done in class 11-30 (desktop): .tips icons inline; details
+name="trapper" accordion; desktop nav pill sized in vh (width
+15vh, bottom 5vh, left 4.5em) so it stays below Trapper's face;
+`details li` → `details > div li` so the flyout isn't spaced;
+.killer-select li + li negative margin-top. Check that
+`details p,` stray comma got fixed and div li values went back
+to 1.5 / 0.5em.
+
 Half-done / next:
 1. Mobile flyout tiny: fix written in field-guide/mobile-nav-fix.md
    (not applied yet).
