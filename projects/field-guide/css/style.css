@@ -9,11 +9,17 @@
 .survivor {
   --bg: hsl(217 71% 7% / 1);
   --nav-bg: url("../assets/images/survivor/nav/s-nav-bg.png");
+  --title-bg: url("../assets/images/survivor/nav/s-title.png");
+  --nav-bg-mobile: url("../assets/images/survivor/nav/s-nav-bg-mobile.png");
+  --section-bg: url("../assets/images/survivor/nav/s-section-bg.png");
 }
 
 .killer {
   --bg: hsl(0 38% 9% / 1);
   --nav-bg: url("../assets/images/killer/nav/k-nav-bg.png");
+  --title-bg: url("../assets/images/killer/nav/k-title.png");
+  --nav-bg-mobile: url("../assets/images/killer/nav/k-nav-bg-mobile.png");
+  --section-bg: url("../assets/images/killer/nav/k-section-bg.png");
 }
 
 /* ========== 3. BASE ELEMENTS ========== */
@@ -62,6 +68,31 @@ footer a {
   justify-content: center; /*kller-survivor sit in the vertical middle */
   padding-top: 2em; /*moving the nav down a little*/
 }
+h1 {
+  font-size: 2.5em;
+  line-height: 1.1;            /* unitless! tighter for big headings */
+}
+.name {
+  font-size: 1.25em;           /* beats "header p" because a class is stronger */
+  font-weight: 300;            /* light */
+  margin-top: 0;               /* hugs the h1 */
+}
+h2 {
+  text-transform: uppercase;
+}
+section summary h3 {
+  font-size: 1.25em;
+  text-transform: uppercase;
+}
+details h4 {
+  font-size: 1.1em;
+  margin-top: 0;               /* no extra gap at the top of each box */
+}
+.sub-nav a {
+  font-size: 0.75em;           /* small labels */
+  font-weight: 300;
+  text-decoration: none;       /* no underline */
+}
 /* ========== 4. REGIONS (in page order) ========== */
 body {
   background-color: var(--bg); /* use this to set bg color on all pages at different values */
@@ -81,6 +112,45 @@ footer ul {
 }
 /* ========== 5. REUSABLE COMPONENTS ========== */
 /* .photo-card, .entry, .button ... */
+video {
+  width: 100%;          /* keeps the size large for phones and desktop */
+  max-width: 30em;      /* caps the size on desktop, so it doesn't get crazy*/
+  margin-block: 1em;    /* space above and below the videos or power images*/
+  display: block;        /* force remove inline */
+margin-inline: auto;   /* centers videos*/
+}
+details > div > img {
+  max-width: 8em;        /* change power icon size*/
+  margin-inline: auto;   /* centered  center power icons*/
+}
+.sidebar .hero {
+  position: fixed;        /*keeps hero in place during scroll */
+  bottom: 0;
+  right: 0;               /* hugs corner*/
+  height: 90vh;           /* changes height based on screen*/
+  width: auto;            /* keeps the hero from being a chonker or skinny goblin*/
+  max-width: none;        /*no max-width, so he can be the background for mobile if needed */
+  opacity: 0.25;          /* slightly opaque to make it easy to read text. */
+}
+header, main, footer {
+  position: relative;     /* needed for z-index */
+  z-index: 1;             /* text above Trapper */
+}
+section {
+  max-width: 80em;       /* cap on wide screens; tweak */
+  margin-inline: auto;   /* center it in the content area (optional) */
+}
+section summary {
+  background-image: var(--title-bg);
+  background-size: 100% 100%;     /*makes image fill the title bar */
+  background-repeat: no-repeat;
+  padding: 0.5em 1em;             /* gives spacing around the h3 info */
+  cursor: pointer;                /* show shand icon, so it makes it obvious that its clickable */
+  list-style: none;               /*hides the carrot from the list style */
+}
+section summary h3 {
+  margin: 0;                      /* no extra height from the h3's default margins */
+}
 .sub-nav ul {
   display: flex; /*items sit side by side*/
   justify-content: center; /* centers the content*/
@@ -116,6 +186,61 @@ header h1 img {
   width: 70%;
   
 }
+.sidebar nav {
+  position: fixed;              /* stays on screen while scrolling */
+  bottom: 0;                    /* pinned to the bottom edge */
+  left: 0;
+  width: 100%;                  /* full-width bar */
+background-image: var(--nav-bg-mobile);
+background-size: 100% 100%;
+background-repeat: no-repeat;
+  z-index: 2;                   /* above the content (which is 1) */
+}
+.sidebar nav > ul {
+  display: flex;                    /* icons in a row */
+  justify-content: space-around;    /* spread evenly across the bar */
+}
+.sidebar nav img {
+  width: 2.5em;                 /* small HUD-size icons */
+}
+.sidebar details {
+  position: relative;           /* menu pops out from the machete */
+}
+.killer-select {
+  position: absolute;
+  bottom: 100%;                 /* Sits on top of the machete */
+  left: 50%;                    /* makes it start at machetes middle*/
+  transform: translateX(-50%);  /* shifts back half width making it center */
+  width: 6em;
+}
+details > div {
+
+  padding: 1.5em;                 /* keeps text from touching the edges*/
+  background-image: var(--section-bg);
+  background-size: 100% 100%;     /* stretch to each box */
+  background-repeat: no-repeat;
+
+}
+.stats {
+  list-style: none;          /* no bullets */
+  padding-left: 0;           /* remove the bullet indent */
+}
+.stats li {
+  display: flex;             /* icon + text side by side */
+  align-items: center;       /* text centered vertically next to the icon */
+  gap: 1em;                  /* space between icon and text */
+  margin-bottom: 0.5em;      /* space between rows */
+}
+.stats img {
+  width: 3em;                /* icon size; tweak */
+}
+body {
+  padding-bottom: 5em;          /* so the footer isn't hidden behind the bar */
+}
+
+details > div + div {
+  margin-top: 1em;   /* gap only before the 2nd, 3rd... box */
+}
 /* ========== 6. UTILITIES ========== */
 /* .sr-only, .rainbow ... */
 /* ========== 7. MEDIA QUERIES (always last) ========== */
@@ -140,48 +265,51 @@ header h1 img {
     width: var(--sidebar-width); /*replaces the size as it grows*/
   }
   .sidebar .hero {
-    height: 100vh; /* 100% of the screen's height */
+    height: 95vh; /* 90% of the screen's height */
     width: auto; /* width follows, so he keeps his proportions */
     max-width: 30vw; /* let him be wider than the sidebar if needed */
     position: absolute; /* leave the flow, so they stop pushing each other */
     bottom: 0; /* pin each one to the sidebar's bottom edge */
     left: 0; /* line both up on the left edge */
+    opacity: 1; /*full brightness on pc*/
   }
   .sidebar nav {
     background-image: var(--nav-bg);
     background-size: 100% 100%;
     background-repeat: no-repeat; /*no tiling*/
+    opacity: 0.70;
     width: 7em;
     top: 50%; /* pulls it half way down the page*/
     transform: translateY(-50%); /* pulls it up another half its height */
     position: absolute;
-    left: 3em;
+    left: 1.5em;
+    bottom: auto;   /* cancel the phone's bottom: 0 */
   }
+  .sidebar nav > ul {
+  display: block;   /*swap icons back to stacked for nav on desktop */
+}
   .sidebar nav img {
     width: 70%; /*fit icons better within the pill bg*/
     margin-inline: auto; /* center the icons within the pill bg*/
   }
-  .sidebar details {
-    position: relative; /* killers are relative to the nav*/
-  }
+
   .killer-select {
-    position: absolute; /* the pill is absolute on the pill, so it doesn't move*/
+    position: absolute; /* the position is absolute on the pill, so it doesn't move*/
     top: 0; /* lines up with the machete's top */
     left: 70%; /* begins right where the machete ends */
     width: 8.5em; /* killer button width */
+   bottom: auto;      /* cancel the phone's bottom: 100% */
+transform: none;   /* cancel the phone's centering shift */
   }
   .killer-select img {
     width: 100%; /* let's the icons for killer sections get bigger*/
   }
-  summary {
-    list-style: none; /* hides the little ▶ triangle */
-  }
+
+
   header,
   main,
   footer {
     margin-left: var(--sidebar-width); /* start right after the sidebar */
-    position: relative; /*allows z-index to actually work*/
-    z-index: 1; /*Let's the text stay above Hero Image in the heirarchy*/
   }
   .landing header,
   .landing main,

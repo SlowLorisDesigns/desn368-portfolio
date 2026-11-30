@@ -57,6 +57,12 @@ Raw notes to turn into case-study.html. Not a page itself.
 - A class put on the `<li>` instead of the `<img>` made the box wider, not the image.
 - The landing page had no sidebar but still got the sidebar's left margin. I added a
   `.landing` body class to cancel it.
+- Mobile pass: a media query only overrides the properties you write again. The phone nav's
+  `bottom: 0` carried into desktop and stretched the pill tall. I had to cancel it with
+  `bottom: auto`. To undo something, use the same selector that set it.
+- On phones, the nav became a bottom HUD bar (a horizontal pill image exported from Figma, since CSS
+  can't rotate only a background). The killer flyout opens upward. Trapper becomes a fixed,
+  dimmed background behind the content.
 - Background `cover` vs `contain` vs exact size: I wanted the splash to fade into the dark,
   not fill the screen.
 - The footer labels sat too far below their icons. The CSS was fine; the PNGs had see-through
