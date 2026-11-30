@@ -4,6 +4,7 @@
   --text: hsl(204 0% 73% / 1);
   --font-body: "Roboto Condensed", sans-serif;
   --sidebar-width: 15em;
+  --glow: hsl(0 0% 100% / 0.6);
 }
 
 .survivor {
@@ -12,6 +13,7 @@
   --title-bg: url("../assets/images/survivor/nav/s-title.png");
   --nav-bg-mobile: url("../assets/images/survivor/nav/s-nav-bg-mobile.png");
   --section-bg: url("../assets/images/survivor/nav/s-section-bg.png");
+  --glow: hsl(217 80% 55%);
 }
 
 .killer {
@@ -20,6 +22,7 @@
   --title-bg: url("../assets/images/killer/nav/k-title.png");
   --nav-bg-mobile: url("../assets/images/killer/nav/k-nav-bg-mobile.png");
   --section-bg: url("../assets/images/killer/nav/k-section-bg.png");
+  --glow: hsl(0 80% 45%);
 }
 
 /* ========== 3. BASE ELEMENTS ========== */
@@ -241,6 +244,17 @@ body {
 
 details > div + div {
   margin-top: 1em; /* gap only before the 2nd, 3rd... box */
+}
+.sidebar nav img,
+.sub-nav img,
+footer img {
+  filter: drop-shadow(-0.05em 0.15em 0.05em hsl(0 0% 0% / 0.8)); /* soft dark shadow */
+  transition: filter 0.2s;                            /* fades between states */
+}
+a:hover img,
+a:focus-visible img,
+summary:hover img {
+filter: drop-shadow(-0.05em 0.15em 0.05em var(--glow));    /* side-colored glow */
 }
 /* ========== 6. UTILITIES ========== */
 /* .sr-only, .rainbow ... */
