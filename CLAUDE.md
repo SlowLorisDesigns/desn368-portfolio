@@ -107,6 +107,15 @@ Finished:
   on index, killer-trapper, case-study.
 - Backslash paths fixed (icons/k-info, k-important).
 
+**Session 6 (2026-12-06, short):** sub-nav links now open their
+section. Section ids moved from <section> onto the first <div>
+inside each <details> (browser auto-opens a closed details when a
+link targets hidden content inside it; name="trapper" closes the
+rest). All 6 done on killer-trapper. Safari may only jump without
+opening. If the title bar ends up hidden above the screen, add
+scroll-margin-top. User is moving to a NEW project (about 4 days);
+the list below is still open for the field guide.
+
 **⭐ START HERE next session (user asked for these reminders):**
 1. FIGMA: re-export the section backgrounds (k-section-bg.png +
    s-section-bg.png) WITHOUT the baked-in border. Why: with
