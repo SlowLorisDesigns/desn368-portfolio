@@ -39,7 +39,7 @@ For my site, I pursued a playful contrast with a cozy aesthetic.
 | Project | Description | Live site | Process |
 | --- | --- | --- | --- |
 | The Recipe | Pallet Town Recipes: A recipe website designed to look like the early web. | [View →](https://slowlorisdesigns.github.io/desn368-portfolio/projects/handmade/) | [Process](https://codepen.io/editor/SlowLorisDesigns/pen/01a139a4-340d-79cc-8a0a-15c7b478d94f) |
-| Tribute Site | It was just a tribute, you gotta believe me: A tribute page to the late and great Tim Curry. | [View →](https://slowlorisdesigns.github.io/desn368-portfolio/projects/tribute/ | [Figma](https://www.figma.com/design/PrXJlrSCuVSjOyFNZZyIBI/field-guide-topic-LV-f26?m=auto&t=RUMEC2umcZxj9yAr-6) |
+| Tribute Site | It was just a tribute, you gotta believe me: A tribute page to the late and great Tim Curry. | [View →](https://slowlorisdesigns.github.io/desn368-portfolio/projects/tribute/) | [Figma](https://www.figma.com/design/PrXJlrSCuVSjOyFNZZyIBI/field-guide-topic-LV-f26?m=auto&t=RUMEC2umcZxj9yAr-6) |
 | Field Guide | Dead By Daylight Survival Guide & Killer Grimoire: The beginning of a much bigger project to create a visual web page and app for everything Dead By Daylight related. | [View →](https://slowlorisdesigns.github.io/desn368-portfolio/projects/field-guide/) | [Figma](https://www.figma.com/design/PrXJlrSCuVSjOyFNZZyIBI/field-guide-topic-LV-f26?m=auto&t=RUMEC2umcZxj9yAr-6) |
 | Voice Acting & Lore Reading | Dead By Daylight lore in story format that you can go to sleep to. | [View →](https://youtu.be/4fabfeZLtjA?si=J3w-VHcNZAN1YjKj&t=15) |
 | Emotes & Badges | Dead By Daylight lore in story format that you can go to sleep to. | [View →](/images/slow-badges.png) |
@@ -47,7 +47,7 @@ For my site, I pursued a playful contrast with a cozy aesthetic.
 ## Technical skills demonstrated
 
 - Semantic HTML (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`)
-- CSS layout with [Flexbox, Grid, or both]
+- CSS layout with Flexbox
 - Responsive design with `@media` queries
 - CSS custom properties (variables)
 - CSS transitions and `@keyframes` animation
@@ -78,7 +78,7 @@ Besides these projects, I've had Claude create me a [Cheat Sheet](https://claude
 
 ## Reflection
 
-[Read my reflection](https://[your-username].github.io/[your-repo-name]/reflection.html)
+[Read my reflection](https://slowlorisdesigns.github.io/desn368-portfolio/reflection.html)
 
 ---
 
