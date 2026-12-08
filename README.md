@@ -1,32 +1,85 @@
-# DESN 368 portfolio
+# Lori Vaughn · Portfolio and Product Landing Page
 
-**Live site:** `https://slowlorisdesigns.github.io/desn368-portfolio` (put your own address here once Pages is on)
+DESN 368 · Web Design + Code 1 · Fall 2026 · Eastern Washington University · Instructor: Travis Masingale
 
-This repository holds your homepage and every project it links to. CodePen takes a deployed Pen offline when a PRO plan ends, so anything your portfolio links to has to live here before the quarter ends.
+## About this repository
 
-## What is in here
+This repository documents my journey through DESN 368, where I learned to build for the web with HTML and CSS, and how the web works at the source level.
 
-| Folder or file | Holds |
+- [View my live site](https://slowlorisdesigns.github.io/portfolio/)
+- [View my learning log](https://slowlorisdesigns.github.io/learning-log.html): weekly progress and exercises
+
+## My service
+
+| What | My answer |
 | --- | --- |
-| `index.html` | your homepage |
-| `css/` | stylesheets |
-| `images/` | images |
-| `js/` | scripts |
-| `projects/` | one folder for each project, each with its own `index.html` |
-| `.github/workflows/` | the file that publishes the site every time a commit reaches GitHub. Leave it alone. |
-| `.devcontainer/` | the Codespace's setup. It installs the preview. Leave it alone. |
+| I make | [what you offer] |
+| For | [who it is for] |
+| Call to action | [the words on your button] |
+| Services | [Service 1], Voice Acting & Lore Reading, Emotes & Badges|
 
-## Move-in checklist
+## Design direction
 
-Tick a box by changing `[ ]` to `[x]` in this file. Then commit.
+For my site, I pursued a playful contrast with a cozy aesthetic.
 
-- [x] **1. Import your CodePen 2.0 export.** Your homepage Pen, `desn368-home`, becomes `index.html` here.
-- [x] **2. Put each file in its folder.** `style.css` goes in `css/`, images in `images/`, scripts in `js/`. Update every `href` and `src` to match.
-- [x] **3. Switch Pages on.** Settings, then Pages, then Source: GitHub Actions. Put your live address at the top of this file.
-- [x] **4. Check the live site.** Your homepage opens at the live address with its styles and every image.
-- [x] **5. Move your recipe in:** `projects/recipe/`.
-- [x] **6. Move your tribute in:** `projects/tribute/`.
-- [x] **7. Build your field guide here:** `projects/field-guide/`.
-- [x] **8. Move in any other CodePen project you want to keep.** It can go in any folder you choose inside `projects/`. Not sure what to move? Ask Professor Masingale.
-- [x] **9. Make your homepage link only to your projects.** Take the old links off the homepage. Link each project by its folder: `projects/recipe/`, not a `codepen.app` address.
-- [x] **10. Cut the last ties to CodePen.** Search the repository for `codepen` and `cdpn`. No page, stylesheet or script loads anything from those addresses. Then save a copy: Code, then Download ZIP.
+| Element | Choice |
+| --- | --- |
+| Heading font | [Font Name] |
+| Body font | [Font Name] |
+| Background | `#000000` |
+| Text | `#000000` |
+| Accent | `#000000` |
+| Secondary | `#000000` |
+| Error or success | `#000000` |
+
+[View my Figma file](https://www.figma.com/design/J3JmUQVQ7lwAX3hoGk5dpE/portfolio-landing-lvaughn-f26?node-id=17-2&t=R3Uq7seEQqqWVaZJ-1)
+
+## Featured projects
+
+| Project | Description | Live site | Process |
+| --- | --- | --- | --- |
+| The Recipe | Pallet Town Recipes: A recipe website designed to look like the early web. | [View →](https://slowlorisdesigns.github.io/desn368-portfolio/projects/handmade/) | [Process](https://codepen.io/editor/SlowLorisDesigns/pen/01a139a4-340d-79cc-8a0a-15c7b478d94f) |
+| Tribute Site | It was just a tribute, you gotta believe me: A tribute page to the late and great Tim Curry. | [View →](https://slowlorisdesigns.github.io/desn368-portfolio/projects/tribute/ | [Figma](https://www.figma.com/design/PrXJlrSCuVSjOyFNZZyIBI/field-guide-topic-LV-f26?m=auto&t=RUMEC2umcZxj9yAr-6) |
+| Field Guide | Dead By Daylight Survival Guide & Killer Grimoire: The beginning of a much bigger project to create a visual web page and app for everything Dead By Daylight related. | [View →](https://slowlorisdesigns.github.io/desn368-portfolio/projects/field-guide/) | [Figma](https://www.figma.com/design/PrXJlrSCuVSjOyFNZZyIBI/field-guide-topic-LV-f26?m=auto&t=RUMEC2umcZxj9yAr-6) |
+| Voice Acting & Lore Reading | Dead By Daylight lore in story format that you can go to sleep to. | [View →](https://youtu.be/4fabfeZLtjA?si=J3w-VHcNZAN1YjKj&t=15) |
+| Emotes & Badges | Dead By Daylight lore in story format that you can go to sleep to. | [View →](/images/slow-badges.png) |
+
+## Technical skills demonstrated
+
+- Semantic HTML (`<header>`, `<nav>`, `<main>`, `<section>`, `<article>`, `<footer>`)
+- CSS layout with [Flexbox, Grid, or both]
+- Responsive design with `@media` queries
+- CSS custom properties (variables)
+- CSS transitions and `@keyframes` animation
+- A contact form with labels and visible focus
+- Version control with Git and GitHub
+
+## Credits and citations
+
+### Assets
+
+[List any images, icons or other assets you did not make]
+
+### Tutorials and resources
+
+[Any tutorials or other resources that helped]
+
+### AI assistance
+
+Primarily Claude use: quizzing me when I didn't know why something was messed up, with slight hints if I had done the process correctly before. You can read my entire set of instructions for Claude in the [CLAUDE.md](/CLAUDE.md). I'd never let Claude try and introduce something we hadn't learned yet, but I would ask questions about how I could make something smoother if I was attempting to do something with CSS that really needed Javascript, like my Field Guide sections - this was mostly, "Is it possible, or am I wasting my time?". I never prompted Claude directly to create things for me, but I would ask for examples when trying to do more advanced styling. A good example is my rainbow text of "don't dream it, BE IT.", on the Tribute site. I had Claude give me an example of how I could create multiple drop shadows, so I knew how to attempt to create the rainbow text. 
+
+I would also ask Claude to explain certain values for me if I didn't understand how they worked, like what each number represents on a drop shadow, but usually for more complicated variables. If I messed something up, it was usually caused by nesting and per my instructions, Claude would hint me in the right direction, but not tell me. If I got frustrated, Claude would continue to narrow down the hints, like "hot or cold" for coding. When I ask Claude for examples, it's only stuff I'd find by doing a quick google, like "How to embed a video in HTML", same with music, etc. Instead of wasting time going to Google, I just used Claudoogle -made that up- and I would then take Claude's template of something and attempt to put the correct values in on my own. If it didn't work, I'd have Claude check to see if it was something I messed up, and if it was, hint or depending on the situation directly tell me what part I messed up. If I didn't mess up, but there were issues, I'd tell Claude what I was seeing and ask if I randomly left an extra BRACE somewhere, because god do I hate braces. Claude is the best and most expensive brace hunter around, but Claude gets it done. 
+
+Also, having Claude connected directly to the code base has been a god send for someone with ADHD, because of continuity. When I add a bunch of links, or connected files, I have Claude cross check directories and file names to make sure I did them right. If I didn't, Claude will tell me the line that I messed up on, so I can fix it. This was honestly invaluable working on the Field Guide, because the project I had was much bigger than what I turned in and I already had like 30+ images, etc and the directory starts to feel super overhwelming, so Claude would make sure I kept consistent on my directory usage of images/icons, etc and that I didn't mess up the name of a file. Genuinely, worth its weight in Gold for those things alone and I will most likely continue to use Claude in this fashion until I stop making simple mistakes on my own. 
+
+My biggest "do it for me" throughout all projects has been value conversion. Like, what would this value equal on this size screen, etc. As well as key framing. I'm sorry, I hate it, I've done it for so many different kinds of media through the years and key framing makes me want to rip my hair out. Claude does it in a matter of seconds and can even quickly answer me when I'm not sure of what animation value I should use for a certain effect. Lastly, having Claude correct me if I use a value that isn't the "best" (pixels, rel, em, etc) for that type of content and reminding me why. I've tried to set a habit from a couple of weeks in that I use the best values for responsive design and always want to use the one that works the best if possible. Sometimes I slip up and use one that isn't the MOST optimal and Claude will call me on it.
+
+Besides these projects, I've had Claude create me a [Cheat Sheet](https://claude.ai/artifact/UE3JezDRregfycHTK1Dj7h), where any time something stumps me, or I know it's something I'll need to remember, from code snippets, to folder structure, or hotkeys to keep a running tab of those things throughout our session and at the end of the session, they update it for me. We designed that together, and just added a handy search box, it's the bees knees.
+
+## Reflection
+
+[Read my reflection](https://[your-username].github.io/[your-repo-name]/reflection.html)
+
+---
+
+© 2026 [Your Name]. Built for DESN 368 at Eastern Washington University.
