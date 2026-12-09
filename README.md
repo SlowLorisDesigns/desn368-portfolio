@@ -13,10 +13,10 @@ This repository documents my journey through DESN 368, where I learned to build 
 
 | What | My answer |
 | --- | --- |
-| I make | [what you offer] |
-| For | [who it is for] |
-| Call to action | [the words on your button] |
-| Services | [Service 1], Voice Acting & Lore Reading, Emotes & Badges|
+| I make | the web pages of your dreams, or read you a bed time story, I'm kind of a mixed bag. |
+| For | anyone who wants their very own hobbit hole on the Internet. |
+| Call to action | Don't let your dreams be dreams....or whatever. |
+| Services | Web Design, Voice Acting & Lore Reading, Emotes & Badges|
 
 ## Design direction
 
@@ -41,8 +41,9 @@ For my site, I pursued a playful contrast with a cozy aesthetic.
 | The Recipe | Pallet Town Recipes: A recipe website designed to look like the early web. | [View →](https://slowlorisdesigns.github.io/desn368-portfolio/projects/handmade/) | [Process](https://codepen.io/editor/SlowLorisDesigns/pen/01a139a4-340d-79cc-8a0a-15c7b478d94f) |
 | Tribute Site | It was just a tribute, you gotta believe me: A tribute page to the late and great Tim Curry. | [View →](https://slowlorisdesigns.github.io/desn368-portfolio/projects/tribute/) | [Figma](https://www.figma.com/design/PrXJlrSCuVSjOyFNZZyIBI/field-guide-topic-LV-f26?m=auto&t=RUMEC2umcZxj9yAr-6) |
 | Field Guide | Dead By Daylight Survival Guide & Killer Grimoire: The beginning of a much bigger project to create a visual web page and app for everything Dead By Daylight related. | [View →](https://slowlorisdesigns.github.io/desn368-portfolio/projects/field-guide/) | [Figma](https://www.figma.com/design/PrXJlrSCuVSjOyFNZZyIBI/field-guide-topic-LV-f26?m=auto&t=RUMEC2umcZxj9yAr-6) |
-| Voice Acting & Lore Reading | Dead By Daylight lore in story format that you can go to sleep to. | [View →](https://youtu.be/4fabfeZLtjA?si=J3w-VHcNZAN1YjKj&t=15) |
-| Emotes & Badges | Dead By Daylight lore in story format that you can go to sleep to. | [View →](/images/slow-badges.png) |
+| Mildly Entertaining Streamer | I stream Dead By Daylight and every so often variety over on Twitch! You can check out my channel trailer above, or just stop by for some laughs! |
+| Voice Acting & Lore Reading | Dead By Daylight lore in story format that you can go to sleep to. You can check out my latest video in the featured section below, or hop over to my YouTube for lore and helpful DBD shorts by clicking the thumbnail above! | [View →](https://www.youtube.com/@realslowloris) |
+| Emotes & Badges | Does your Twitch chat need spicing up? I do hand painted emotes and sub badges, if you’re in need! | [View →](/images/slow-badges.png) |
 
 ## Technical skills demonstrated
 
