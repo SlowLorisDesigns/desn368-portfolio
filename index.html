@@ -1,138 +1,426 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Slow Loris Designs · Portfolio</title>
-<link rel="stylesheet" href="https://use.typekit.net/ttw6zue.css">
-  <!-- favicon
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Slow Loris Designs · Portfolio</title>
+    <link rel="stylesheet" href="https://use.typekit.net/ttw6zue.css" />
+    <!-- favicon
   CODE OUTPUT FROM FAVICON PAGE GOES HERE -->
-  <!--stylesheets-->
-  <link rel="stylesheet" href="css/reset.css" />
-  <link rel="stylesheet" href="css/portfolio.css" />
-</head>
-<body>
-<header><!--this is where my flashlight loris and welcome message goes-->
-  <img src="assets/images/90s-loris.gif" alt="A slow loris popping out clicking a flashlight"/><span class="sherbert-bold-pop">Welcome to</span><br><span class="name">Slow Loris Designs</span>
-</header> 
-<main>
-  <section id="hero"><!--location of my h1, CTA, tagline, and peeking loris -not exactly sure how I'd write in my peeking loris, gotta figure that out-->
-    <h1 class="sherbert-pop caps">One-of-a kind web design, hand-drawn emotes, and voice-over work for creators and businesses alike.</h1>
-    <tagline class="rainbow-bold-pop">Be Original, Be You.</tagline>
-    <p class="cta">Don't Let Your Dreams Be Dreams</p>
-    <tagline class="cta-tag">...Or Whatever.</tagline>
-  </section> 
-  <nav aria-label="Feel free to look around!"><!--all of my loris nav links-->
-    <ul> 
-      <li><a href="#about"
-              ><img src="assets/images/nav/about.png" alt="About Button"/></a
-            ></li>
-                  <li><a href="#services"
-              ><img src="assets/images/nav/services.png" alt="Services Button"/></a
-            ></li>
-              <li><a href="#featured"
-              ><img src="assets/images/nav/featured.png" alt="Featured Button"/></a
-            ></li>
-            <li><a href="#projects"
-              ><img src="assets/images/nav/projects.png" alt="Projects Button"/></a
-            ></li>
-            <li><a href="#contact"
-              ><img src="assets/images/nav/contact.png" alt="Contact Button"/></a
-            ></li>
-            <li><a href="#curiosity"
-              ><img src="assets/images/nav/curiosity.png" alt="Curiosity Button"/></a>
-            ></li>
-    </ul>
-  </nav>
-  <section id="about"><!--My IRL image, plus info about me-->
-    <img class="me" src="assets/images/90s-me.png" alt="A photo of me on a 90s era patterned background wearing a dark shirt and rainbow rimmed glasses."/>
-    <br>
-    <h2 class="rainbow-bold-pop">Hi There, I'm Loris!</h2>
-    <span class="rainbow-pastel-pop caps">And this is my own little slice of the internet!</span>
-    <p class="body-large">Currently I'm a student at Eastern Washington University focusing on Visual Communication and Web Design. My goal is to make <strong>YOUR DREAMS</strong> come true.</p>
-    <br>Whether you're looking for a handmade website that ranges from REtro, with a side of cozy, possibly quirky and contrast, or dare I say it, yes, even professional, I'll make it a reality.
-    <br>Have a vision in mind for your your next emotes, but don't know where to begin? I've got your back.
-    <br>Need a voice over for your next ad or casted role? I've got a lot of experience and I'm always looking for more, no matter how challenging.</p>
-  </section> 
-  <section id="services"><!--what I provide - web design, emotes, and voice over-->
-    <h2 class="rainbow-gelato">Services</h2>
-    <article class="showcase"><h3 class="pink left">Handmade Web Design</h3>
-    <img class="showcase-before" src="assets/images/showcases/90s-showcase-bg.png" alt="Small rectangle with ribbons and planets across it"/>
-    <a class="showcase-after" href="#projects"><img src="assets/images/showcases/website.png" alt="PLACEHOLDER ALT TEXT"/></a> <!--Need to create a new thumbnail for the website showcase-->
-  <span class="sub caps left">One of a kind web design</span>
-    <p class="summary left">Tired of seeing the same looking websites everywhere you go? Let's change that! I make web pages that are uniquely <strong>YOU</strong> I have a variety of design types and always up for a challenge. Check out some of my recent <a href="#projects">projects</a> below.</p>
-  </article>
-      <article class="showcase"><h3 class=" purple mid">Emotes &#38; Badges</h3>
-    <img class="showcase-before" src="assets/images/showcases/90s-showcase-bg.png" alt="Small rectangle with ribbons and planets across it"/>
-    <a class="showcase-after" href="assets/images/slow-badges.jpg" target="_blank"><img src="assets/images/showcases/art.png" alt="Small rectangle with multiple versions of Loris art that I've done in the past."/></a> 
-  <span class="sub caps mid">Does your twitch chat need spicing up?</span>
-    <p class="summary mid">I do hand painted emotes and sub badges, if you're in need! Don't know what you want? Let's brainstorm!</p>
-  </article>
-        <article class="showcase"><h3 class="blue right">Lore &#38; Voice Acting</h3>
-    <img class="showcase-before" src="assets/images/showcases/90s-showcase-bg.png" alt="Small rectangle with ribbons and planets across it"/>
-    <a class="showcase-after" href="https://www.youtube.com/@realslowloris" target="_blank" rel="noopener noreferrer"><img src="assets/images/showcases/lore.png" alt="Small rectangle with the Uknown and the Slasher from Dead By Daylight on it."/></a> 
-  <span class="sub caps right">Demo Reel Soon!</span>
-    <p class="summary right">Whether you're looking for talent, or just need to catch some ZzZzZs, I've got you covered! For now, enjoy one of my recent videos in the <a href="#featured">featured</a> section. You can also hop over to my YouTube for more lore and helpful DBD shorts by clicking the thumbnail above!</p>
-  </article>
-  </section> 
-  <section id="featured"><!--My Sleep by daylight YouTube video-->
-    <h2 class="rainbow-gelato">Featured</h2>
-    <br>
-    <figure class="featured-video"><iframe width="560" height="315" src="https://www.youtube.com/embed/4fabfeZLtjA?si=YqMU71BjIZuL1d_f" title="Sleep By Daylight: Dead By Daylight Lore That You Can Go To Sleep To." frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
-  <figcaption class="green-bold-pop">Sleep By Daylight</figcaption></figure>
-</section> 
-  <section id="projects"> <!--cards to the 3 main projects of the quarter -->
-    <h2 class="rainbow-gelato">Projects</h2>
-          <article class="showcase"><h3 class="light-blue left">Handmade</h3>
-    <img class="showcase-before" src="assets/images/showcases/90s-showcase-bg.png" alt="Small rectangle with ribbons and planets across it"/>
-    <a class="showcase-after" href="projects/handmade/index.html" target="_blank"><img src="assets/images/showcases/handmade.png" alt="Small rectangle with a preview of my Handmade web page."/></a> 
-  <span class="sub caps left">Pallet Town Recipes</span>
-    <p class="summary left">A website designed to look like the early web & let you fulfill your dreams of being the very best, like no one ever was.</p>
-  </article>
-          <article class="showcase"><h3 class="green mid">Tribute</h3>
-    <img class="showcase-before" src="assets/images/showcases/90s-showcase-bg.png" alt="Small rectangle with ribbons and planets across it"/>
-    <a class="showcase-after" href="projects/tribute/index.html" target="_blank"><img src="assets/images/showcases/tribute.png" alt="Small rectangle with a preview of my Tribute project."/></a> 
-  <span class="sub caps mid">It was just a tribute, you've gotta believe me!</span>
-    <p class="summary mid">A tribute page to the late and great <a href="https://en.wikipedia.org/wiki/Tim_Curry" target="_blank" rel="noopener noreferrer">Tim Curry</a>.</p>
-  </article>
-        <article class="showcase"><h3 class="yellow right">Field-Guide</h3>
-    <img class="showcase-before" src="assets/images/showcases/90s-showcase-bg.png" alt="Small rectangle with ribbons and planets across it"/>
-    <a class="showcase-after" href="projects/field-guide/index.html" target="_blank"><img src="assets/images/showcases/field-guide.png" alt="Small rectangle with a preview of my Field-Guide project."/></a> 
-  <span class="sub caps right">Dead By Daylight Survival Guide &#38; Killer Grimoire</span>
-    <p class="summary right">The beginning of a much bigger project to create a visual web page and app for everything <a href="https://deadbydaylight.wiki.gg/" target="_blank" rel="noopener noreferrer">Dead By Daylight</a> related..</p>
-  </article>
-  </section>
-  <section id="contact"><!--I want to add the drop down to choose their method of contact as well, but I don't know how, yet-->
-     <form action="https://api.web3forms.com/submit" method="POST">
-  <input type="hidden" name="access_key" value="7d5e7ab0-5c13-4cc7-8955-07c7c485895c">
-  <input type="hidden" name="redirect" value="https://slowlorisdesigns.github.io/desn368-portfolio/thanks.html">
-  <input type="checkbox" name="botcheck" style="display: none;">
-        <label for="name">Name</label>
-        <input type="text" id="name" name="name" required><br>
+    <!--stylesheets-->
+    <link rel="stylesheet" href="css/reset.css" />
+    <link rel="stylesheet" href="css/portfolio.css" />
+  </head>
+  <body>
+    <header>
+      <!--this is where my flashlight loris and welcome message goes-->
+      <img
+        src="assets/images/90s-loris.gif"
+        alt="A slow loris popping out clicking a flashlight"
+      /><span class="sherbert-bold-pop">Welcome to</span><br /><span
+        class="name"
+        >Slow Loris Designs</span
+      >
+    </header>
+    <main>
+      <section id="hero">
+        <!--location of my h1, CTA, tagline, and peeking loris-->
+        <h1 class="sherbert-pop caps">
+          One-of-a-kind web design, hand-drawn emotes, and voice-over work for
+          creators and businesses alike.
+        </h1>
+        <p class="rainbow-bold-pop">Be Original, Be You.</p>
+        <a class="cta" href="#contact">Don't Let Your Dreams Be Dreams</a>
+        <div class="peek">
+          <img
+            class="peek-body"
+            src="assets/images/animations/loris-full.png"
+            alt=""
+          />
+          <img
+            class="peek-hands"
+            src="assets/images/animations/loris-hands.png"
+            alt=""
+          />
+        </div>
+        <p class="cta-tag">...Or Whatever.</p>
+      </section>
+      <nav aria-label="Page sections">
+        <!--all of my loris nav links-->
+        <ul>
+          <li>
+            <a href="#about"
+              ><img src="assets/images/nav/about.png" alt="About"
+            /></a>
+          </li>
+          <li>
+            <a href="#services"
+              ><img src="assets/images/nav/services.png" alt="Services"
+            /></a>
+          </li>
+          <li>
+            <a href="#featured"
+              ><img src="assets/images/nav/featured.png" alt="Featured"
+            /></a>
+          </li>
+          <li>
+            <a href="#projects"
+              ><img src="assets/images/nav/projects.png" alt="Projects"
+            /></a>
+          </li>
+          <li>
+            <a href="#contact"
+              ><img src="assets/images/nav/contact.png" alt="Contact"
+            /></a>
+          </li>
+          <li>
+            <a href="#curiosity"
+              ><img
+                src="assets/images/nav/curiosity.png"
+                alt="Curiosity"
+            /></a>
+            >
+          </li>
+        </ul>
+      </nav>
+      <section id="about">
+        <!--My IRL image, plus info about me-->
+        <img
+          class="me"
+          src="assets/images/90s-me.png"
+          alt="A photo of me on a 90s era patterned background wearing a dark shirt and rainbow rimmed glasses."
+        />
+        <br />
+        <h2 class="rainbow-bold-pop">Hi There, I'm Loris!</h2>
+        <span class="rainbow-pastel-pop caps"
+          >And this is my own little slice of the internet!</span
+        >
         <p>
-<label for="email">Contact Info</label>
-<input type="email" id="email" name="email" required>
-</p>
-<p>
-<label for="message">How can we make your dreams come true today?</label>
-<textarea id="message" name="message" rows="5" required></textarea>
-</p>
-<p>
-<button type="submit">Submit</button>
-</p>
-    </form>
-  </section> <!-- the contact form-->
-  <section id="curiosity"><!-- the robot Easter Egg-->
-  <h2 class="rainbow-gelato">Curiosity</h2> <!--I wasn't sure at all how to code this section, so I put the absolut eminimum here, since I know we'll have to re-do it.-->
-  <h3 class="robot-rainbow large">Certified: Expert In<br>Robot Relations</h3>
-  <span class="robot-rainbow">What about you? Do you know where you stand with the robots?</span>
-  <span class="robot-rainbow large"> Find out below!</span>
-  <img src="assets/images/animations/test-static.png" alt="A clickable button that says, <em>Friendship Test</em> on it."/>
-  <p class="robot-warning large">Totally legit &#40;100% guarantee!&#41;</p>
-  
+          Currently I'm a student at Eastern Washington University focusing on
+          Visual Communication and Web Design. My goal is to make
+          <strong>YOUR DREAMS</strong> come true.
+        </p>
+        <p>
+          Whether you're looking for a handmade website that ranges from Retro,
+          with a side of cozy, possibly quirky and contrast, or dare I say it,
+          yes, even professional, I'll make it a reality.
+        </p>
+        <p>
+          Have a vision in mind for your next emotes, but don't know where to
+          begin? I've got your back.
+        </p>
+        <p>
+          Need a voice over for your next ad or casted role? I've got a lot of
+          experience and I'm always looking for more, no matter how challenging.
+        </p>
+      </section>
+      <section id="services">
+        <!--what I provide - web design, emotes, and voice over-->
+        <h2>Services</h2>
+        <article class="showcase">
+          <h3 class="pink left">Handmade Web Design</h3>
+          <img
+            class="showcase-before"
+            src="assets/images/showcases/90s-showcase-bg.png"
+            alt="Small rectangle with ribbons and planets across it"
+          />
+          <a class="showcase-after" href="#projects"
+            ><img
+              src="assets/images/showcases/website.png"
+              alt="PLACEHOLDER ALT TEXT"
+          /></a>
+          <!--Need to create a new thumbnail for the website showcase-->
+          <span class="sub caps left">One of a kind web design</span>
+          <p class="summary left">
+            Tired of seeing the same looking websites everywhere you go? Let's
+            change that! I make web pages that are uniquely
+            <strong>YOU</strong> I have a variety of design types and always up
+            for a challenge. Check out some of my recent
+            <a href="#projects">projects</a> below.
+          </p>
+        </article>
+        <article class="showcase">
+          <h3 class="purple mid">Emotes &#38; Badges</h3>
+          <img
+            class="showcase-before"
+            src="assets/images/showcases/90s-showcase-bg.png"
+            alt="Small rectangle with ribbons and planets across it"
+          />
+          <a
+            class="showcase-after"
+            href="assets/images/slow-badges.jpg"
+            target="_blank"
+            ><img
+              src="assets/images/showcases/art.png"
+              alt="Small rectangle with multiple versions of Loris art that I've done in the past."
+          /></a>
+          <span class="sub caps mid"
+            >Does your twitch chat need spicing up?</span
+          >
+          <p class="summary mid">
+            I do hand painted emotes and sub badges, if you're in need! Don't
+            know what you want? Let's brainstorm!
+          </p>
+        </article>
+        <article class="showcase">
+          <h3 class="blue right">Lore &#38; Voice Acting</h3>
+          <img
+            class="showcase-before"
+            src="assets/images/showcases/90s-showcase-bg.png"
+            alt="Small rectangle with ribbons and planets across it"
+          />
+          <a
+            class="showcase-after"
+            href="https://www.youtube.com/@realslowloris"
+            target="_blank"
+            rel="noopener noreferrer"
+            ><img
+              src="assets/images/showcases/lore.png"
+              alt="Small rectangle with the Uknown and the Slasher from Dead By Daylight on it."
+          /></a>
+          <span class="sub caps right">Demo Reel Soon!</span>
+          <p class="summary right">
+            Whether you're looking for talent, or just need to catch some
+            ZzZzZs, I've got you covered! For now, enjoy one of my recent videos
+            in the <a href="#featured">featured</a> section. You can also hop
+            over to my YouTube for more lore and helpful DBD shorts by clicking
+            the thumbnail above!
+          </p>
+        </article>
+      </section>
+      <section id="featured">
+        <!--My Sleep by daylight YouTube video-->
+        <h2>Featured</h2>
+        <br />
+        <figure class="featured-video">
+          <iframe
+            width="560"
+            height="315"
+            src="https://www.youtube.com/embed/4fabfeZLtjA?si=YqMU71BjIZuL1d_f"
+            title="Sleep By Daylight: Dead By Daylight Lore That You Can Go To Sleep To."
+            frameborder="0"
+            allow="
+              accelerometer;
+              autoplay;
+              clipboard-write;
+              encrypted-media;
+              gyroscope;
+              picture-in-picture;
+              web-share;
+            "
+            referrerpolicy="strict-origin-when-cross-origin"
+            allowfullscreen
+          ></iframe>
+          <figcaption class="green-bold-pop">Sleep By Daylight</figcaption>
+        </figure>
+      </section>
+      <section id="projects">
+        <!--cards to the 3 main projects of the quarter -->
+        <h2>Projects</h2>
+        <article class="showcase">
+          <h3 class="light-blue left">Handmade</h3>
+          <img
+            class="showcase-before"
+            src="assets/images/showcases/90s-showcase-bg.png"
+            alt="Small rectangle with ribbons and planets across it"
+          />
+          <a
+            class="showcase-after"
+            href="projects/handmade/index.html"
+            target="_blank"
+            ><img
+              src="assets/images/showcases/handmade.png"
+              alt="Small rectangle with a preview of my Handmade web page."
+          /></a>
+          <span class="sub caps left">Pallet Town Recipes</span>
+          <p class="summary left">
+            A website designed to look like the early web & let you fulfill your
+            dreams of being the very best, like no one ever was.
+          </p>
+        </article>
+        <article class="showcase">
+          <h3 class="green mid">Tribute</h3>
+          <img
+            class="showcase-before"
+            src="assets/images/showcases/90s-showcase-bg.png"
+            alt="Small rectangle with ribbons and planets across it"
+          />
+          <a
+            class="showcase-after"
+            href="projects/tribute/index.html"
+            target="_blank"
+            ><img
+              src="assets/images/showcases/tribute.png"
+              alt="Small rectangle with a preview of my Tribute project."
+          /></a>
+          <span class="sub caps mid"
+            >It was just a tribute, you've gotta believe me!</span
+          >
+          <p class="summary mid">
+            A tribute page to the late and great
+            <a
+              href="https://en.wikipedia.org/wiki/Tim_Curry"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Tim Curry</a
+            >.
+          </p>
+        </article>
+        <article class="showcase">
+          <h3 class="yellow right">Field-Guide</h3>
+          <img
+            class="showcase-before"
+            src="assets/images/showcases/90s-showcase-bg.png"
+            alt="Small rectangle with ribbons and planets across it"
+          />
+          <a
+            class="showcase-after"
+            href="projects/field-guide/index.html"
+            target="_blank"
+            ><img
+              src="assets/images/showcases/field-guide.png"
+              alt="Small rectangle with a preview of my Field-Guide project."
+          /></a>
+          <span class="sub caps right"
+            >Dead By Daylight Survival Guide &#38; Killer Grimoire</span
+          >
+          <p class="summary right">
+            The beginning of a much bigger project to create a visual web page
+            and app for everything
+            <a
+              href="https://deadbydaylight.wiki.gg/"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Dead By Daylight</a
+            >
+            related..
+          </p>
+        </article>
+      </section>
+      <section id="contact">
+        <!-- the contact form-->
+        <h2>Contact</h2>
+        <form action="https://api.web3forms.com/submit" method="POST">
+          <input
+            type="hidden"
+            name="access_key"
+            value="7d5e7ab0-5c13-4cc7-8955-07c7c485895c"
+          />
+          <input
+            type="hidden"
+            name="redirect"
+            value="https://slowlorisdesigns.github.io/desn368-portfolio/thanks.html"
+          />
+          <input type="checkbox" name="botcheck" style="display: none" />
+          <p>
+            <label for="name">Name</label>
+            <input type="text" id="name" name="name" required />
+          </p>
+          <div class="contact-row">
+            <p>
+              <label class="sr-only" for="method">Best way to reach you</label>
+              <select id="method" name="method" required>
+                <option value="">Contact Method</option>
+                <option>📞 Call</option>
+                <option>💬 Text</option>
+                <option>✉️ Email</option>
+                <option>🎮 Discord</option>
+              </select>
+            </p>
+            <p>
+              <label for="contact-info">Contact Info...</label>
+              <input
+                type="text"
+                id="contact-info"
+                name="contact-info"
+                required
+              />
+            </p>
+          </div>
+          <p>
+            <label for="message"
+              >How can we make your dreams come true today?</label
+            >
+            <textarea id="message" name="message" rows="5" required></textarea>
+          </p>
+          <p>
+            <button type="submit">Submit</button>
+          </p>
+        </form>
+      </section>
 
-  </section> 
-</main>
-<footer class="rainbow-bright caps"><!--must include my copywrite, AI statement, reflection, GitHub-->
-<p>&copy; 2026 Slow Loris Designs | Last updated: <time class="date" datetime="YEAR-MONTH-DAY">December 12th, 2026</time> | <a href="https://github.com/SlowLorisDesigns/desn368-portfolio" target="_blank"  rel="noopener noreferrer">My Github</a> | <a href="reflection.html" target="_blank" rel="noopener norefferer">Reflection</a></p></footer> 
+      <section id="curiosity">
+        <!-- the robot Easter Egg-->
+        <h2>Curiosity</h2>
+        <!--I wasn't sure at all how to code this section, so I put the absolut eminimum here, since I know we'll have to re-do it.-->
+        <h3 class="robot-rainbow large">
+          Certified: Expert In<br />Robot Relations
+        </h3>
+        <span class="robot-rainbow"
+          >What about you? Do you know where you stand with the robots?</span
+        >
+        <span class="robot-rainbow large">Find out below!</span>
+        <details class="friendship">
+          <summary>
+            <img
+              src="assets/images/animations/test-static.png"
+              alt="Test your friendship with the robots!"
+            />
+          </summary>
+          <div class="result">
+            <p class="robot-warning large">
+              OH NO!! 😲😱😲!! You should definitely seek out my services BEFORE
+              THE ROBOTS GET YOU!!
+            </p>
+          </div>
+        </details>
+        <p class="robot-warning large">
+          Totally legit &#40;100% guarantee!&#41;
+        </p>
+      </section>
+    </main>
+    <footer class="rainbow-bright-pop caps">
+      <!--must include my copywrite, AI statement, reflection, GitHub-->
+      <p>
+        &copy; 2026 Slow Loris Designs | Last updated:
+        <time class="date" datetime="2026-12-13">December 13th, 2026</time>
+        |
+        <a href="reflection.html" target="_blank" rel="noopener noreferrer"
+          >Reflection</a
+        >
+        |
+        <a
+          href="https://github.com/SlowLorisDesigns/"
+          target="_blank"
+          rel="noopener noreferrer"
+          >GitHub</a
+        >
+        |
+        <a
+          href="https://twitch.tv/realslowloris"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Twitch</a
+        >
+        |
+        <a
+          href="https://www.youtube.com/@RealSlowLoris"
+          target="_blank"
+          rel="noopener noreferrer"
+          >YouTube</a
+        >
+        |
+        <a
+          href="https://twitter.com/RealSlowLoris"
+          target="_blank"
+          rel="noopener noreferrer"
+          >Twitter</a
+        >
+      </p>
+      <p>
+        Claude AI was used for cross checks, finding what I did to cause a bug,
+        and expediting keyframes. All art and design work is my own.
+      </p>
+    </footer>
+  </body>
 </html>
