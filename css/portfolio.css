@@ -1,13 +1,3 @@
-/* ========== 1. RESET ========== */
-*,
-*::before,
-*::after {
-  box-sizing: border-box;
-}
-* {
-  margin: 0;
-  padding: 0;
-}
 
 /* ========== 2. VARIABLES ========== */
 :root {
@@ -66,12 +56,125 @@ a:not([class]) {
 
 /* ========== 4. REGIONS (in page order) ========== */
 /* header → intro → gallery → ... → footer */
+header,
+main > section,
+nav {
+  width: 90%;
+  max-width: 95em;
+  margin-inline: auto;
+  margin-block: 2em;
+  margin-block: 2em 5em;
+}
+header {
+  display: flex;
+  align-items: center;
+    justify-content: center;
+  gap: 0.5em;
+  padding-inline: 2%; /*horizontal padding*/
+  padding-block: 2%; /*vertical padding*/
+}
+header.panel {
+  padding-inline: 2%;
+  padding-block: 2%;
+}
+.welcome {
+  text-align: center;
+
+  line-height: 1.4; /*decrease space between welcome and name*/
+}
 
 /* ========== 5. REUSABLE COMPONENTS ========== */
 /* .photo-card, .entry, .button ... */
+.panel {
+  background-image: linear-gradient(var(--panel-1) 30%, var(--panel-2));
+  border: 0.2em solid var(--stroke-1);
+  border-radius: 1.5em;
+  backdrop-filter: blur(0.6em);
+  padding: 1em;
+}
+.panel-label {  /* the section labels, only slightly different*/
+  width: fit-content;
+  margin-top: -2em;
+  margin-bottom: 1em;
+  padding: 0.25em 1.5em;
+}
+.panel-pill {  /* slight tweaks for nav */
+
+  border-radius: 100vmax;   /* roundest possible corners */
+  padding: 0.25em 1em;      /* thin boy */
+}
+.avatar { /*change size of loris avatar*/
+  width: 25%;
+}
 
 /* ========== 6. UTILITIES ========== */
 /* .sr-only, .rainbow ... */
+.left  {                  /*To move labels left*/
+  margin-right: auto; 
+}   
+.mid   {                  /*To move labels middle*/
+  margin-inline: auto; 
+} 
+.right {                  /*To move labels right*/
+  margin-left: auto; 
+}  
+
+/*TEXT STYLE UTILITIES*/
+
+.sherbert-bold-pop { /*Sherbert text used for "Welcome To"*/
+  font-family: var(--font-pop);
+  font-size: 1em;
+  text-transform: capitalize;
+
+  /* Gradient Color */
+  background-image: linear-gradient(0deg, #ea43cc, #e3ed61);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0.2em 0.3em; /*Give breathing room to avoid clipping of design*/
+
+  /* Stroke with the stacked pink and black shadows */
+  filter:
+    drop-shadow(0.06em 0 0 #000)
+    drop-shadow(-0.06em 0 0 #000)
+    drop-shadow(0 0.06em 0 #000)
+    drop-shadow(0 -0.06em 0 #000)
+        drop-shadow(0.022em 0 0.005em #000)
+    drop-shadow(-0.022em 0 0.005em #000)
+    drop-shadow(0 0.022em 0.005em #000)
+    drop-shadow(0 -0.022em 0.005em #000)
+    drop-shadow(0 0.07em 0 #000)
+    drop-shadow(0 0.055em 0 #c05bd0)
+    drop-shadow(0 0.11em 0 #000);
+}
+.name { /*Slow Loris Designs*/
+  font-family: var(--font-gelato);
+  font-size: 2.1em;
+  letter-spacing: -0.05em;
+
+  /* gradient text */
+  background-image: linear-gradient(270deg, #ffff4e 0%, #00bae4 50%, #ef5cd4 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding: 0.3em 0.15em; /*Give breathing room to avoid clipping of design*/
+  white-space: nowrap; /*Force it to stay on one line no matter what*/
+
+  /* stroke, then the stacked shadows */
+  filter:
+    drop-shadow(0.022em 0 0 #000)
+    drop-shadow(-0.022em 0 0 #000)
+    drop-shadow(0 0.022em 0 #000)
+    drop-shadow(0 -0.022em 0 #000)
+    drop-shadow(0.022em 0 0.005em #000)
+    drop-shadow(-0.022em 0 0.005em #000)
+    drop-shadow(0 0.022em 0.005em #000)
+    drop-shadow(0 -0.022em 0.005em #000)
+    drop-shadow(-0.008em 0.06em 0 #192b4b)
+    drop-shadow(0 0.04em 0 #c250ad)
+    drop-shadow(0 0.032em 0 #ffff38)
+    drop-shadow(0 0.06em 0 #000);
+}
 
 /* ========== 7. MEDIA QUERIES (always last) ========== */
 
@@ -86,6 +189,19 @@ a:not([class]) {
     background-image: url("../assets/images/planet-bg.jpg");
     background-size: 80em auto;
   }
+  .sherbert-bold-pop { 
+    font-size: 3.5em; 
+  }
+  .name { 
+    font-size: 10em; 
+  }
+  .avatar { 
+    width: 25%; 
+  }
+  header {
+  padding-inline: 4%;
+  gap: 1em;
+}
 }
 
 @media (prefers-reduced-motion: reduce) {

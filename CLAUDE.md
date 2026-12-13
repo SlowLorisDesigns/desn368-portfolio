@@ -184,6 +184,14 @@ Don't-forget list (user asked me to track these):
      turned off here too).
 - Figma frame is 3178 wide but treated as 1200: Figma value ÷ 2.65
   = real px, ÷ 16 = em.
+- TEXT STYLE RECIPE (worked perfectly on .sherbert-bold-pop):
+  gradient = background-image + background-clip: text + color:
+  transparent. Figma "border" = text stroke → 4 hard drop-shadows
+  (±0.06em x/y). Figma text-shadow → filter: drop-shadow chain
+  (space-separated, 0 blur); offsets are CUMULATIVE, so write the
+  difference between steps (9,16,30 → 9,7,14), then ÷2.65 → px →
+  em of the element's own font-size. Mobile size ~60%, desktop
+  size in the 64em query.
 
 **⭐ START HERE next session (FIELD GUIDE) (user asked for these reminders):**
 1. FIGMA: re-export the section backgrounds (k-section-bg.png +
@@ -262,3 +270,20 @@ end of each session and add new items):
 - animista.net: preview CSS animations and copy their keyframe
   code (you can delete the -webkit- duplicate lines)
 - animate.style: demo page of named animations
+- F2: rename the selected file
+- Win + . : emoji picker (also has a kaomoji tab)
+- CLASSES + INHERITANCE (user asked for this section):
+  - Base + modifier: put BOTH names in ONE class="" separated by
+    a space: `<h2 class="panel panel-label">`. The modifier holds
+    ONLY the differences; write it AFTER the base in the CSS so it
+    wins.
+  - Only TEXT properties inherit from parents (color, font-*,
+    line-height, letter-spacing, text-transform). BOX properties
+    don't (background, border, border-radius, padding, margin), so
+    a child needs its own class to get its own box.
+  - A class beats an element selector (`.x` beats `h2`) no matter
+    the order. To beat a class, combine: `header.panel` (no space =
+    "a header WITH the panel class") beats `.panel`.
+  - Flex squishes what it CAN: a `white-space: nowrap` neighbor
+    won't shrink, so an img gets squeezed. `flex-shrink: 0` = "don't
+    squish me".

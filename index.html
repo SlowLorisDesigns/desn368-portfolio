@@ -12,24 +12,28 @@
     <link rel="stylesheet" href="css/portfolio.css" />
   </head>
   <body>
-    <header>
+    <header class="panel">
       <!--this is where my flashlight loris and welcome message goes-->
       <img
+        class="avatar"
         src="assets/images/90s-loris.gif"
         alt="A slow loris popping out clicking a flashlight"
-      /><span class="sherbert-bold-pop">Welcome to</span><br /><span
-        class="name"
-        >Slow Loris Designs</span
-      >
+      />
+      <div class="welcome">
+        <span class="sherbert-bold-pop">Welcome to</span><br /><span
+          class="name"
+          >Slow Loris Designs</span
+        >
+      </div>
     </header>
     <main>
       <section id="hero">
         <!--location of my h1, CTA, tagline, and peeking loris-->
-        <h1 class="sherbert-pop caps">
+        <h1 class="sherbert-pop caps panel">
           One-of-a-kind web design, hand-drawn emotes, and voice-over work for
           creators and businesses alike.
         </h1>
-        <p class="rainbow-bold-pop">Be Original, Be You.</p>
+        <p class="rainbow-bold-pop panel">Be Original, Be You.</p>
         <a class="cta" href="#contact">Don't Let Your Dreams Be Dreams</a>
         <div class="peek">
           <img
@@ -43,9 +47,9 @@
             alt=""
           />
         </div>
-        <p class="cta-tag">...Or<br>Whatever.</p>
+        <p class="cta-tag">...Or<br />Whatever.</p>
       </section>
-      <nav aria-label="Page sections">
+      <nav aria-label="Page sections" class="panel panel-pill">
         <!--all of my loris nav links-->
         <ul>
           <li>
@@ -75,15 +79,13 @@
           </li>
           <li>
             <a href="#curiosity"
-              ><img
-                src="assets/images/nav/curiosity.png"
-                alt="Curiosity"
+              ><img src="assets/images/nav/curiosity.png" alt="Curiosity"
             /></a>
             >
           </li>
         </ul>
       </nav>
-      <section id="about">
+      <section id="about" class="panel">
         <!--My IRL image, plus info about me-->
         <img
           class="me"
@@ -91,9 +93,9 @@
           alt="A photo of me on a 90s era patterned background wearing a dark shirt and rainbow rimmed glasses."
         />
         <h2 class="rainbow-bold-pop">Hi There, I'm Loris!</h2>
-        <p class="rainbow-pastel-pop caps"
-          >And this is my own little slice of the internet!</p
-        >
+        <p class="rainbow-pastel-pop caps">
+          And this is my own little slice of the internet!
+        </p>
         <p>
           Currently I'm a student at Eastern Washington University focusing on
           Visual Communication and Web Design. My goal is to make
@@ -113,9 +115,9 @@
           experience and I'm always looking for more, no matter how challenging.
         </p>
       </section>
-      <section id="services">
+      <section id="services" class="panel">
         <!--what I provide - web design, emotes, and voice over-->
-        <h2>Services</h2>
+        <h2 class="panel panel-label left">Services</h2>
         <article class="showcase">
           <h3 class="pink left">Handmade Web Design</h3>
           <img
@@ -133,8 +135,8 @@
           <p class="summary left">
             Tired of seeing the same looking websites everywhere you go? Let's
             change that! I make web pages that are uniquely
-            <strong>YOU</strong>. I have a variety of design types and I'm always up
-            for a challenge. Check out some of my recent
+            <strong>YOU</strong>. I have a variety of design types and I'm
+            always up for a challenge. Check out some of my recent
             <a href="#projects">projects</a> below.
           </p>
         </article>
@@ -153,9 +155,7 @@
               src="assets/images/showcases/art.png"
               alt="View my emote and badge art"
           /></a>
-          <p class="sub caps mid"
-            >Does your twitch chat need spicing up?</p
-          >
+          <p class="sub caps mid">Does your twitch chat need spicing up?</p>
           <p class="summary mid">
             I do hand painted emotes and sub badges, if you're in need! Don't
             know what you want? Let's brainstorm!
@@ -187,9 +187,9 @@
           </p>
         </article>
       </section>
-      <section id="featured">
+      <section id="featured" class="panel">
         <!--My Sleep by daylight YouTube video-->
-        <h2>Featured</h2>
+        <h2 class="panel panel-label mid">Featured</h2>
         <figure class="featured-video">
           <iframe
             width="560"
@@ -211,9 +211,9 @@
           <figcaption class="green-bold-pop">Sleep By Daylight</figcaption>
         </figure>
       </section>
-      <section id="projects">
+      <section id="projects" class="panel">
         <!--cards to the 3 main projects of the quarter -->
-        <h2>Projects</h2>
+        <h2 class="panel panel-label right">Projects</h2>
         <article class="showcase">
           <h3 class="light-blue left">Handmade</h3>
           <img
@@ -231,8 +231,8 @@
           /></a>
           <p class="sub caps left">Pallet Town Recipes</p>
           <p class="summary left">
-            A website designed to look like the early web &amp; let you fulfill your
-            dreams of being the very best, like no one ever was.
+            A website designed to look like the early web &amp; let you fulfill
+            your dreams of being the very best, like no one ever was.
           </p>
         </article>
         <article class="showcase">
@@ -250,9 +250,9 @@
               src="assets/images/showcases/tribute.png"
               alt="Open my Tribute project in a new tab."
           /></a>
-          <p class="sub caps mid"
-            >It was just a tribute, you've gotta believe me!</p
-          >
+          <p class="sub caps mid">
+            It was just a tribute, you've gotta believe me!
+          </p>
           <p class="summary mid">
             A tribute page to the late and great
             <a
@@ -278,9 +278,9 @@
               src="assets/images/showcases/field-guide.png"
               alt="Open my Field-Guide project in a new tab."
           /></a>
-          <p class="sub caps right"
-            >Dead By Daylight Survival Guide &amp; Killer Grimoire</p
-          >
+          <p class="sub caps right">
+            Dead By Daylight Survival Guide &amp; Killer Grimoire
+          </p>
           <p class="summary right">
             The beginning of a much bigger project to create a visual web page
             and app for everything
@@ -294,9 +294,9 @@
           </p>
         </article>
       </section>
-      <section id="contact">
+      <section id="contact" class="panel">
         <!-- the contact form-->
-        <h2>Contact</h2>
+        <h2 class="panel panel-label mid">Contact</h2>
         <form action="https://api.web3forms.com/submit" method="POST">
           <input
             type="hidden"
@@ -346,16 +346,16 @@
         </form>
       </section>
 
-      <section id="curiosity">
+      <section id="curiosity" class="panel">
         <!-- the robot Easter Egg-->
-        <h2>Curiosity</h2>
+        <h2 class="panel panel-label mid">Curiosity</h2>
         <!--I wasn't sure at all how to code this section, so I put the absolut eminimum here, since I know we'll have to re-do it.-->
         <h3 class="robot-rainbow large">
           Certified: Expert In<br />Robot Relations
         </h3>
-        <p class="robot-rainbow"
-          >What about you? Do you know where you stand with the robots?</p
-        >
+        <p class="robot-rainbow">
+          What about you? Do you know where you stand with the robots?
+        </p>
         <p class="robot-rainbow large">Find out below!</p>
         <details class="friendship">
           <summary>
