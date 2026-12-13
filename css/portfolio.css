@@ -11,25 +11,43 @@
 
 /* ========== 2. VARIABLES ========== */
 :root {
-  --brand: 24; /* hue number */
-  --ink: hsl(var(--brand) 20% 15%);
-  --accent: hsl(var(--brand) 90% 55%);
-  --base-font: "Josefin Sans", sans-serif;
-  --gap: 2rem;
+  /* page background color */
+  --page-bg: hsl(233 76% 25%);
+
+  /* panels backgrounds and stroke with opacity*/
+  --panel-1: hsl(227 47% 24% / 0.8);
+  --panel-2: hsl(205 50% 40% / 0.8);
+  --stroke-1: hsl(318 59% 67%);
+  --stroke-2: hsl(212 68% 60%);
+
+  /* fonts types*/
+  --font-gelato: "gelato-luxe", sans-serif;
+  --font-pop: "superpop-variable", sans-serif;
+  --font-secret: "printf", sans-serif;
+  --font-body: "cy-text", sans-serif;
+
+  /*font colors*/
+  --text: hsl(169 27% 92%);
 }
 
 /* ========== 3. BASE ELEMENTS ========== */
+html {
+  scroll-behavior: smooth;
+}
 body {
-  font-family: var(--base-font);
+  font-family: var(--font-body);
+  background-color: var(--page-bg);
+  color: var(--text);
+  background-image: url("../assets/images/planet-bg-mobile.jpg");
+  background-size: 40em auto;
   font-size: 1rem;
   line-height: 1.5;
-  color: var(--ink);
-  scroll-behavior: smooth;
 }
 h1,
 h2,
 h3 {
   line-height: 1.1;
+  font-weight: 400;
 }
 img {
   display: block;
@@ -39,7 +57,12 @@ img {
 a,
 a:not([class]) {
   color: var(--accent);
-} /* a:not([class]) beats the reset's link rule */
+}
+.cta-tag {
+  rotate: -11deg;
+}
+
+/* a:not([class]) beats the reset's link rule */
 
 /* ========== 4. REGIONS (in page order) ========== */
 /* header → intro → gallery → ... → footer */
@@ -52,11 +75,21 @@ a:not([class]) {
 
 /* ========== 7. MEDIA QUERIES (always last) ========== */
 
-@media (max-width: 1024px) {
-  /* tablets */
+/* phones */
+@media (min-width: 40em) {
+  /*tablet and up will stack showcases*/
+}
+/* desktop */
+@media (min-width: 64em) {
+  /*desktop will have showcases side by side*/
+  body {
+    background-image: url("../assets/images/planet-bg.jpg");
+    background-size: 80em auto;
+  }
 }
 
-@media (max-width: 640px) {
-  /* phones */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }
-

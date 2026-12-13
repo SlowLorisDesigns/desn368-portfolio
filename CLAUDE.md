@@ -172,9 +172,16 @@ Don't-forget list (user asked me to track these):
   - All of it off in prefers-reduced-motion.
 - Stills for reduced motion: user has loris stills (close + far).
 - REMIND near the end: favicon (user's last priority).
-- REMIND: add `html { scroll-behavior: smooth; }` to the user's
-  CSS starter template / cheat sheet (their template has it on
-  `body`, where it does nothing; it must be on `html`).
+- REMIND: update the user's CSS starter template (cheat sheet)
+  with these 3 changes:
+  1. `html { scroll-behavior: smooth; }` (template had it on
+     `body`, where it does nothing).
+  2. Media queries mobile-first: `@media (min-width: 40em)` then
+     `@media (min-width: 64em)` (template used max-width 1024px /
+     640px = desktop-first).
+  3. `@media (prefers-reduced-motion: reduce)` at the very bottom
+     with `html { scroll-behavior: auto; }` (all animations get
+     turned off here too).
 - Figma frame is 3178 wide but treated as 1200: Figma value ÷ 2.65
   = real px, ÷ 16 = em.
 
