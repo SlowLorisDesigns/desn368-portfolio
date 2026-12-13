@@ -116,7 +116,45 @@ opening. If the title bar ends up hidden above the screen, add
 scroll-margin-top. User is moving to a NEW project (about 4 days);
 the list below is still open for the field guide.
 
-**⭐ START HERE next session (PORTFOLIO) — 2026-12-12 end:**
+**⭐⭐ START HERE (PORTFOLIO) — 2026-12-13, nap break. DUE in ~6 hours
+from ~early afternoon 12-13. Prioritize REQUIRED items.**
+DONE today:
+- All HTML fixes (html-fixes.md batches 1–5) ✔. Contact has method
+  <select> (emoji options, sr-only label) + contact-info text field.
+- CSS: `* { margin: 0 }` reset restored (its loss caused the mystery
+  hero gap); html smooth scroll + reduced-motion query; mobile-first
+  queries (40em / 64em); variables (smoky panels: --panel-1/2 near-
+  black low opacity — the "happy accident"); planet bg (mobile tile
+  40em, desktop 80em).
+- .panel (border/radius/padding in REM, not em: h1/h2 font sizes
+  doubled em values) + .panel-label + .panel-pill; .left/.mid/.right.
+- Header DONE: flex, header.panel padding (beats .panel), avatar %,
+  .welcome, .sherbert-bold-pop + .name text styles.
+- Hero row DONE: h1.panel > span.sherbert-pop.caps, p.panel >
+  span.rainbow-bold-pop (text styles on SPANS, never on a .panel
+  element: background-image conflict). Optical-centering nudge.
+- CTA: .cta-wrap (position relative), a.cta.panel with custom
+  radius (bigger bottom-right in 64em query), one span.cta-text
+  (Gelato, gradient across both lines, 3 drop-shadows).
+- moon-bg.png re-exported in smoky gray (no blur). call-back.png
+  is UNUSED now → delete at cleanup.
+HALF-DONE / NEXT (in order):
+1. Mobile .cta-text font looks ~half the size it should be; user
+   wants it ~2× on mobile. Check for em compounding / what changed.
+2. Position .peek (loris peeking out right, behind/at the panel
+   edge) + .cta-tag on the moon (moon-bg.png as CSS background,
+   rotate -11deg already set).
+3. Nav pill (6 loris icons, flex row).
+4. h2 labels: text style must go on a SPAN inside the h2.panel
+   (same conflict as the h1). Then About (avatar-large photo,
+   #about p body text), cards (Services/Projects: stack on mobile,
+   row on desktop), Featured (iframe: width 100%, aspect-ratio
+   16/9, border 0), Contact form, Curiosity easter egg, footer.
+5. Animations (animation-plan.md) + reduced motion.
+6. Required extras: favicon, reflection.html (see REFLECTION NOTES),
+   README notes, CHECKLIST.md, test Web3Forms send, deploy check.
+
+**⭐ (older) START HERE next session (PORTFOLIO) — 2026-12-12 end:**
 - HTML skeleton written + formatted (all sections, cards, form,
   footer). Reviewed. ALL fixes saved in html-fixes.md (repo root),
   grouped in 5 small batches + CSS class list items.
@@ -171,6 +209,16 @@ Don't-forget list (user asked me to track these):
     view() inside @supports so unsupported browsers just show it.
   - All of it off in prefers-reduced-motion.
 - Stills for reduced motion: user has loris stills (close + far).
+- REFLECTION NOTES (user asked me to keep these for reflection.html):
+  - Hero h1 rewritten to offer + who; "Welcome To Slow Loris
+    Designs" moved to the header as a mark.
+  - Body font changed to Cy Text (all-caps Rama Gothic was hard to
+    read in long paragraphs).
+  - HAPPY ACCIDENT: a bug (text gradient replaced the panel fill)
+    showed a smoky, blur-only panel look that the user liked more
+    than the blue mockup panels, so they switched all panels to it
+    (--panel-1/2 changed to near-black, low opacity).
+  - Arrows are low quality on purpose (90s web look).
 - REMIND near the end: favicon (user's last priority).
 - REMIND: update the user's CSS starter template (cheat sheet)
   with these 3 changes:
@@ -271,6 +319,11 @@ end of each session and add new items):
   code (you can delete the -webkit- duplicate lines)
 - animate.style: demo page of named animations
 - F2: rename the selected file
+- Right-click → Inspect, hover an element: yellow = margin, purple
+  = padding, blue = content. Mystery gap? Inspect it. Yellow ABOVE
+  an element = its own top margin (often a browser default; keep
+  `* { margin: 0; }` at the top of the CSS, reset.css only removes
+  BOTTOM margins).
 - Win + . : emoji picker (also has a kaomoji tab)
 - CLASSES + INHERITANCE (user asked for this section):
   - Base + modifier: put BOTH names in ONE class="" separated by
