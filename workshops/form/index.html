@@ -1,28 +1,40 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Form</title>
-    <link rel="stylesheet" href=""style.css">
-
-</head>
-<body>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
     <h1>Get In Touch</h1>
-    <form>
-        <label for="name">What do you like to be called?</label>
-        <input type="text" id="name" name="name" required><br>
-        <p>
-<label for="email">Your email</label>
-<input type="email" id="email" name="email" required>
-</p>
-<p>
-<label for="message">What do you need made?</label>
-<textarea id="message" name="message" rows="5" required></textarea>
-</p>
-<p>
-<button type="submit">Send</button>
-</p>
+    <form action="https://api.web3forms.com/submit" method="POST">
+      <input
+        type="hidden"
+        name="access_key"
+        value="7d5e7ab0-5c13-4cc7-8955-07c7c485895c"
+      />
+      <input
+        type="hidden"
+        name="redirect"
+        value="https://slowlorisdesigns.github.io/desn368-portfolio/workshops/form/thanks.html"
+      />
+      <input type="checkbox" name="botcheck" style="display: none" />
+      <label for="name">Name</label>
+      <input type="text" id="name" name="name" required /><br />
+      <p>
+        <label for="email">Contact Info</label>
+        <input type="email" id="email" name="email" required />
+      </p>
+      <p>
+        <label for="message"
+          >How can we make your dreams come true today?</label
+        >
+        <textarea id="message" name="message" rows="5" required></textarea>
+      </p>
+      <p>
+        <button type="submit">Submit</button>
+      </p>
     </form>
-</body>
+  </body>
 </html>

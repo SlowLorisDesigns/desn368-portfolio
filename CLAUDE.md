@@ -116,7 +116,69 @@ opening. If the title bar ends up hidden above the screen, add
 scroll-margin-top. User is moving to a NEW project (about 4 days);
 the list below is still open for the field guide.
 
-**⭐ START HERE next session (user asked for these reminders):**
+**⭐ START HERE next session (PORTFOLIO) — 2026-12-12 end:**
+- HTML skeleton written + formatted (all sections, cards, form,
+  footer). Reviewed. ALL fixes saved in html-fixes.md (repo root),
+  grouped in 5 small batches + CSS class list items.
+- User asked: break it into SMALL steps, one batch at a time
+  (they were overwhelmed). Start with Batch 1.
+- Exports done: planet-bg.jpg (3200w, color baked in),
+  planet-bg-mobile.jpg (1600w), body/call-back.png + moon-bg.png
+  (1x, use border-image for the notch), submit-button.png (blank),
+  animations/loris-full + loris-hands (peek out to the right from
+  behind the Dreams panel), arrow-in/out, test-static, test.gif,
+  robot-blue.gif. slow-badges is now .jpg.
+- Panel values: fill = 80% gradient hsl(227 47% 24%) at 30% →
+  hsl(205 50% 40%) at 100%; stroke gradient hsl(318 59% 67%) →
+  hsl(212 68% 60%); bg blur; page color hsl(233 76% 25%).
+- Text styles: user will Copy as CSS from Figma (one style at a
+  time) and we divide by 2.65.
+- Animation plan: animation-plan.md (repo root).
+- Then: CSS (all day 12-13). Due date: check CHECKLIST.md.
+
+**PORTFOLIO PAGE (new index.html), started 2026-12-12**
+Don't-forget list (user asked me to track these):
+- Smooth scrolling: `html { scroll-behavior: smooth; }`, turned OFF
+  inside the prefers-reduced-motion query.
+- Note in README: work images live in assets/images/ (not images/),
+  and the recipe project is projects/handmade/ (not recipe/).
+- Contact form: method <select> (Phone/Text/Email/Discord) + one
+  info field (teacher OK'd instead of a plain email field).
+- Hero: new h1 (offer + who it's for) + supporting line + "Don't
+  Let Your Dreams Be Dreams" as the CTA button → #contact. The
+  header holds the "Welcome To Slow Loris Designs" mark (not the
+  h1). Put this design change in the reflection.
+- Services: replace "Mildly Entertaining" with a web design card.
+- Gaps: GitHub/LinkedIn links, AI statement in the footer, error
+  color, favicon, reduced motion.
+- Fonts: H1 Gelato Luxe, H2–H4 Super Pop, H5 (secret) Printf,
+  body Cy Text. Style = black stroke + stacked 0-blur shadows
+  (use filter: drop-shadow on gradient text, not text-shadow).
+- :visited can only change COLOR (no size change).
+- Animation picks (animista.net), build static page FIRST:
+  - Avatar: swirl-in-fwd. "Welcome to": tracking-in-expand, then
+    "Slow Loris Designs": tracking-in-contract (same for "Hi there,
+    I'm Loris!" + "and this is my own little slice...").
+    tracking = letter-spacing, so it only works on REAL text.
+  - About photo: bounce-in-fwd. About body: fade-in-top.
+  - Nav lorises (hover): shake-bottom + grow (use `scale` property,
+    not transform, so it doesn't fight the shake).
+  - Card images (hover): shadow-pop (as a transition).
+  - IF TIME: cards flip on scroll. Services vert→hor→vert,
+    Projects hor→vert→hor. Showing the blank card back first
+    needs 2 faces + backface-visibility.
+  - Scroll-triggered ones (about, cards) = animation-timeline:
+    view() inside @supports so unsupported browsers just show it.
+  - All of it off in prefers-reduced-motion.
+- Stills for reduced motion: user has loris stills (close + far).
+- REMIND near the end: favicon (user's last priority).
+- REMIND: add `html { scroll-behavior: smooth; }` to the user's
+  CSS starter template / cheat sheet (their template has it on
+  `body`, where it does nothing; it must be on `html`).
+- Figma frame is 3178 wide but treated as 1200: Figma value ÷ 2.65
+  = real px, ÷ 16 = em.
+
+**⭐ START HERE next session (FIELD GUIDE) (user asked for these reminders):**
 1. FIGMA: re-export the section backgrounds (k-section-bg.png +
    s-section-bg.png) WITHOUT the baked-in border. Why: with
    background-size 100% 100% the border stretches with the box,
@@ -190,3 +252,6 @@ end of each session and add new items):
   rule
 - Ctrl+Shift+R (or Ctrl+F5): forced browser refresh, skips the
   cache (do this first when a CSS change "didn't work")
+- animista.net: preview CSS animations and copy their keyframe
+  code (you can delete the -webkit- duplicate lines)
+- animate.style: demo page of named animations
