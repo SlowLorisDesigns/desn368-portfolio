@@ -371,6 +371,9 @@ end of each session and add new items):
 - SPACING: `letter-spacing` = between every letter; `word-spacing`
   = between words only (adds ON TOP of the normal space, start at
   0.05–0.15em).
+- YOUTUBE EMBED shows "Error 153" when the page is opened as a
+  local file (address starts with file:///). Not a bug: test on
+  the live site (or Live Server).
 - LONELY WORD on the last line of short text (headings, taglines):
   `text-wrap: balance;` evens out the line lengths. Not for long
   paragraphs.
