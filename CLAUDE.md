@@ -116,7 +116,36 @@ opening. If the title bar ends up hidden above the screen, add
 scroll-margin-top. User is moving to a NEW project (about 4 days);
 the list below is still open for the field guide.
 
-**⭐⭐ START HERE (PORTFOLIO) — 2026-12-13, nap break. DUE in ~6 hours
+**⭐⭐⭐ START HERE (PORTFOLIO) — 2026-12-14, overnight. SUBMITTED ✔
+(on time). Teacher may grade today; keep pushing improvements.**
+DONE since the nap: moon + "...Or Whatever" text, nav flex row
+(moved INSIDE #hero so its % matches the CTA on big monitors),
+About (h2 #about override, .me photo + shared drop-shadow,
+.rainbow-pastel-pop, body p:not([class])), h2 labels (pills
+DROPPED: text only, .panel-label.left/.right negative margins),
+cards (.cards flex, h3 color classes, .showcase p), Featured
+iframe (16/9) + .green-bold-pop, contact form (.sr-only, labels
+with hidden extra words, contact-row flex, submit-button.png on
+the button + text span), Curiosity (Printf robot classes,
+.robot-calm, details/summary, hover scale on summary), footer
+(.rainbow-bright-pop + .claude AI line), link states (LVHA),
+CTA transition, swirl-in keyframe on avatar, reduced motion,
+favicon, reflection, README.
+STILL TO DO (user's list, 12-14):
+1. Add an HTML comment by the <nav> explaining why it sits under
+   the CTA, not in <header> (checklist says header holds the
+   section links; user says teacher will be fine with a comment).
+2. Peeking loris (.peek is display: none).
+3. The real friendship test (GIF on open, button fades ~7s, robot
+   pops in ~7.5s; see animation-plan.md).
+4. Link styles from the mockup (a:link etc. are placeholders).
+5. Sticky nav (NOT required; user wants it).
+6. Mobile footer still looks rough (tried text-wrap: balance).
+Plus the IF TIME list below (chopped letter edges, card flip),
+cleanup (call-back.png, empty root script.js), 120em big-monitor
+check, tick CHECKLIST.md.
+
+**⭐⭐ (older) — 2026-12-13, nap break. DUE in ~6 hours
 from ~early afternoon 12-13. Prioritize REQUIRED items.**
 DONE today:
 - All HTML fixes (html-fixes.md batches 1–5) ✔. Contact has method
