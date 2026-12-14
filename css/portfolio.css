@@ -208,7 +208,8 @@ nav img {
   margin-top: 1em; /* only About, so the other sections keep 2em */
 }
 
-form label {
+form label,
+form button span {
   display: block; /*Label sits above, not within the field.*/
   margin-bottom: 0.25em;
 
@@ -229,6 +230,9 @@ form label {
     drop-shadow(0 0.042em 0.005em #000) drop-shadow(0 -0.042em 0.005em #000)
     drop-shadow(0 0.094em 0 #000) drop-shadow(0 0.073em 0 #ff47c2)
     drop-shadow(0 0.146em 0 #000);
+}
+form button span {
+  text-transform: none; /* "Submit" as typed, not caps */
 }
 label[for="message"] {
   text-align: center;
@@ -257,6 +261,23 @@ textarea {
 .contact-row p:first-child {
   flex: 0 0 40%;
 }
+form button {
+  display: block;
+  margin-inline: auto; /* centered under the form */
+  width: 6em;
+  aspect-ratio: 438 / 182; /* same shape as the PNG */
+  background-image: url("../assets/images/submit-button.png");
+  background-size: contain;
+  background-repeat: no-repeat;
+  background-color: transparent; /* removes the gray browser button */
+  border: 0;
+  cursor: pointer; /* hand cursor on hover */
+  transition: scale 0.3s ease;
+}
+form button:hover,
+form button:focus-visible {
+  scale: 1.05;
+}
 /*
 ==================================
 ===== 5. REUSABLE COMPONENTS =====
@@ -276,12 +297,12 @@ textarea {
   /* the section labels - about...projects, etc., - to adjust the text, go to panel-label span*/
   width: fit-content;
   margin-top: -2em;
-  margin-bottom: 1em;
-  padding: 1em 1em; 
+  margin-bottom: 0em;
+  padding: 1em 1em;
 }
 .panel-label.left {
   margin-left: -2.5rem; /* cancels the section's 1rem padding */
-   margin-top: -4.6rem;
+  margin-top: -4.6rem;
 }
 .panel-label.right {
   margin-right: -2.5rem;
@@ -342,6 +363,38 @@ textarea:focus {
   margin-inline: auto;
   filter: drop-shadow(-0.26em 0.2em 0.09em rgb(0 0 0 / 0.56));
 }
+#curiosity {
+  text-align: center;
+}
+.friendship summary {
+  list-style: none; /* hides triangle*/
+  cursor: pointer;
+   width: 60%; /* hover area */
+  margin-inline: auto;
+}
+.friendship summary::-webkit-details-marker {
+  display: none; /* hides the triangle in Safari */
+}
+.friendship img {
+  width: 100%;
+  margin-inline: auto; /* centers the test button */
+}
+.friendship[open] + .robot-warning {
+  display: none; /* hides "Totally legit" once the test is open */
+}
+#curiosity p {
+  margin-top: 1em; /* space between each text block */
+}
+.friendship {
+  margin-top: 1em; /* breathing room above the test button */
+}
+.friendship img {
+  transition: scale 0.3s ease;
+}
+.friendship summary:hover img,
+.friendship summary:focus-visible img {
+  scale: 1.05; /* grows like your other links */
+}
 /* 
 ==================================
 ========== 6. UTILITIES ==========
@@ -379,6 +432,9 @@ textarea:focus {
   color: #ebf799;
 }
 
+.caps {
+  text-transform: uppercase;
+}
 .sr-only {
   position: absolute;
   width: 1px;
@@ -395,11 +451,8 @@ textarea:focus {
 =================================
 */
 
-.caps {
-  text-transform: uppercase;
-}
-
-.sherbert-pop {
+.sherbert-pop,
+.robot-warning {
   /*One of a kind text*/
   font-family: var(--font-pop);
   font-size: 0.4em;
@@ -484,7 +537,8 @@ textarea:focus {
     drop-shadow(0 0.07em 0 #000) drop-shadow(0 0.055em 0 #ebf09f)
     drop-shadow(0 0.109em 0 #000);
 }
-.rainbow-pastel-pop {
+.rainbow-pastel-pop,
+.robot-rainbow {
   font-family: var(--font-pop);
   font-size: 0.9em;
   line-height: 1.35;
@@ -513,6 +567,40 @@ textarea:focus {
     drop-shadow(0 0.075em 0 #000) drop-shadow(0 0.063em 0 #5293de)
     drop-shadow(0 0.05em 0 #000);
 }
+.robot-rainbow,
+.robot-warning {
+  font-family: var(--font-secret); /* the whole section is Printf */
+  text-transform: uppercase; /*all caps */
+  letter-spacing: normal;
+  word-spacing: normal;
+  text-wrap: balance; /* even lines instead of one long line + leftovers */
+}
+.rainbow-bright-pop {
+  font-family: var(--font-pop);
+  font-size: 0.7em;
+  line-height: 1.04;
+  text-align: center;
+  width: fit-content; /* gradient lands on the text, not the whole page width */
+  margin-inline: auto;
+  margin-block: 2em; /* breathing room above/below the footer */
+  padding: 0.2em 0.3em;
+  text-wrap: balance; /* even lines instead of a messy wrap */
+  background-image: linear-gradient(
+    270deg,
+    #ffff4e 0%,
+    #00bae4 50%,
+    #ef5cd4 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(0.031em 0 0 #000) drop-shadow(-0.031em 0 0 #000)
+    drop-shadow(0 0.031em 0 #000) drop-shadow(0 -0.031em 0 #000)
+    drop-shadow(0.031em 0 0.005em #000) drop-shadow(-0.031em 0 0.005em #000)
+    drop-shadow(0 0.031em 0.005em #000) drop-shadow(0 -0.031em 0.005em #000);
+}
+
 .rainbow-bold-pop {
   /*Be Original, Be You text*/
   display: block;
@@ -538,6 +626,22 @@ textarea:focus {
     drop-shadow(0 0.061em 0.005em #000) drop-shadow(0 -0.061em 0.005em #000)
     drop-shadow(-0.011em 0.083em 0 #192b4b) drop-shadow(0 0.056em 0 #c250ad)
     drop-shadow(0 0.044em 0 #ffff38) drop-shadow(0 0.083em 0 #000);
+}
+.robot-calm {
+  font-family: var(--font-secret);
+  font-size: 1em;
+  line-height: 1.2;
+  text-transform: uppercase;
+  max-width: 70%; /* narrower block, like the mockup */
+  margin-inline: auto; /* centers that narrower block */
+  text-wrap: balance; /* even line lengths */
+
+  filter: drop-shadow(0.029em 0 0 #000) drop-shadow(-0.029em 0 0 #000)
+    drop-shadow(0 0.029em 0 #000) drop-shadow(0 -0.029em 0 #000)
+    drop-shadow(0.029em 0 0.005em #000) drop-shadow(-0.029em 0 0.005em #000)
+    drop-shadow(0 0.029em 0.005em #000) drop-shadow(0 -0.029em 0.005em #000)
+    drop-shadow(0 0.086em 0 #000) drop-shadow(0 0.043em 0 #8e3fef)
+    drop-shadow(0 0.071em 0 #000);
 }
 
 .cta-text {
@@ -591,9 +695,9 @@ textarea:focus {
 
 .panel-label span {
   /*Text settings for Section labels, Services, Featured, Projects...*/
-    display: block;
+  display: block;
   padding: 0 0.1em; /* removes .name's tall top/bottom padding */
-  line-height: 1.3;  /* optical centering: shadows add weight below */
+  line-height: 1.3; /* optical centering: shadows add weight below */
   font-size: 2em;
 }
 #about h2 {
@@ -659,7 +763,12 @@ textarea:focus {
     drop-shadow(0 0.031em 0.005em #000) drop-shadow(0 -0.031em 0.005em #000)
     drop-shadow(-0.063em 0.063em 0.021em rgb(0 0 0 / 0.25));
 }
-
+.claude {
+  font-family: var(--font-body); /* Cy Text, easier to read small */
+  font-size: 0.6em;
+  color: var(--text); /* off-white, paints over the rainbow */
+  margin-top: 1em;
+}
 #about,
 #services,
 #projects,
@@ -669,6 +778,9 @@ textarea:focus {
 }
 #about {
   padding-top: 1.5em;
+}
+.large {
+  font-size: 1.3em;
 }
 /*
 ====================================
@@ -748,10 +860,10 @@ textarea:focus {
     margin-bottom: 1.5em; /*Header margin is special, because it doesn't have the need for label space - i.e "About...Services.."*/
     gap: 1.5em;
   }
-header.panel {
-  padding-block: 2em;
-  gap: 1em;
-}
+  header.panel {
+    padding-block: 2em;
+    gap: 1em;
+  }
   .panel {
     /*Smokey black-darkblue gaussian background panels*/
     border: 0.2rem solid var(--stroke-1); /*border stroke*/
@@ -777,20 +889,27 @@ header.panel {
     width: 75%; /* forces nav to end before the moon */
     margin-left: 3%; /* lines up with the bottom of the CTA - don't let your dreams be dreams */
     margin-top: 2em; /* yoinks the nav up closer to CTA and next to the moon*/
-        margin-bottom: 0.2em; /* stops the shared 6em from applying */
+    margin-bottom: 0.2em; /* stops the shared 6em from applying */
   }
 
   nav img {
     /*The loris nav icons*/
     width: 60%; /* even less chonky boy icons, so nav matches mockup*/
   }
-  form label {
+  form label,
+  form button span {
     font-size: 1.8em;
   }
   label[for="message"] {
     text-align: left;
   }
-
+  form button {
+    width: 8.5em;
+    margin-top: 4em;
+  }
+    .friendship summary {
+    width: 40%;
+  }
   /* 
 ====================================
 ======= REUSABLE COMPONENTS  =======
@@ -841,11 +960,13 @@ header.panel {
 ========== TEXT STYLES ==========
 =================================
 */
-  .sherbert-pop {
+  .sherbert-pop,
+  .robot-warning {
     /*Formatting for "One-Of-A-Kind..."*/
     font-size: 1.3em;
     line-height: 1.1;
   }
+
   .sherbert-bold-pop {
     /*Formatting for "Welcome To"*/
     font-size: 3.5em;
@@ -853,14 +974,24 @@ header.panel {
   .green-bold-pop {
     font-size: 4em;
   }
-  .rainbow-pastel-pop {
+  .rainbow-bright-pop {
+    font-size: 1.15em;
+  }
+  .rainbow-pastel-pop,
+  .robot-rainbow {
     font-size: 2em;
   }
+
   .rainbow-bold-pop {
     /*Formatting for "Be Original, Be You"*/
     font-size: 3.5em;
   }
-
+  .robot-calm {
+    font-size: 1.65em;
+  }
+  .robot-warning {
+    font-size: 2em; /* same size as "Click the button" */
+  }
   .name {
     /*Formatting for "Slow Loris Designs"*/
     font-size: 10em;
@@ -876,22 +1007,25 @@ header.panel {
     rotate: -30deg; /*Rotating moon text, so it lines up within the shape, more negative is further left*/
     font-size: 3em;
   }
+  .claude {
+  font-size: 0.83em;
+}
   .panel-label.left {
-  margin-left: -3rem; /* cancels the section's 1rem padding */
-   margin-top: -8rem;
-}
-.panel-label.right {
-  margin-right: -3rem;
-  margin-top: -8rem;
-}
-.panel-label.mid {
-  margin-top: -8rem;
-}
+    margin-left: -3rem; /* cancels the section's 1rem padding */
+    margin-top: -8rem;
+  }
+  .panel-label.right {
+    margin-right: -3rem;
+    margin-top: -8rem;
+  }
+  .panel-label.mid {
+    margin-top: -8rem;
+  }
   .panel-label span {
     /*Category label font settings*/
     font-size: 4em;
     padding: 0em 0.1em; /* removes .name's tall top/bottom padding */
-  line-height: 1.3;
+    line-height: 1.3;
   }
   #about h2 {
     /*Hi there, I'm Loris - Slightly different H2*/
@@ -934,5 +1068,11 @@ header.panel {
   }
   a.cta {
     transition: none;
+    form button {
+      transition: none;
+    }
+    .friendship img {
+      transition: none;
+    }
   }
 }
