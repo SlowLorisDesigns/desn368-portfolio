@@ -6,7 +6,7 @@ DESN 368 · Web Design + Code 1 · Fall 2026 · Eastern Washington University ·
 
 This repository documents my journey through DESN 368, where I learned to build for the web with HTML and CSS, and how the web works at the source level.
 
-- [View my live site](https://slowlorisdesigns.github.io/portfolio/)
+- [View my live site](https://slowlorisdesigns.github.io/desn368-portfolio/)
 - [View my learning log](https://slowlorisdesigns.github.io/learning-log.html): weekly progress and exercises
 
 ## My service
@@ -20,17 +20,14 @@ This repository documents my journey through DESN 368, where I learned to build 
 
 ## Design direction
 
-For my site, I pursued a playful contrast with a cozy aesthetic.
+For my site, I pursued a playful contrast with a cozy aesthetic. I wanted it to look like a skating rink from the 90s.
 
 | Element | Choice |
 | --- | --- |
-| Heading font | [Font Name] |
-| Body font | [Font Name] |
-| Background | `#000000` |
-| Text | `#000000` |
-| Accent | `#000000` |
-| Secondary | `#000000` |
-| Error or success | `#000000` |
+| Heading font | Gelato Luxe and SuperPop |
+| Body font | Cy Text |
+| Colors | Too many to list, a lot of gradients and the background is a pattern. |
+
 
 [View my Figma file](https://www.figma.com/design/J3JmUQVQ7lwAX3hoGk5dpE/portfolio-landing-lvaughn-f26?node-id=17-2&t=R3Uq7seEQqqWVaZJ-1)
 
@@ -43,7 +40,7 @@ For my site, I pursued a playful contrast with a cozy aesthetic.
 | Field Guide | Dead By Daylight Survival Guide & Killer Grimoire: The beginning of a much bigger project to create a visual web page and app for everything Dead By Daylight related. | [View →](https://slowlorisdesigns.github.io/desn368-portfolio/projects/field-guide/) | [Figma](https://www.figma.com/design/PrXJlrSCuVSjOyFNZZyIBI/field-guide-topic-LV-f26?m=auto&t=RUMEC2umcZxj9yAr-6) |
 | Mildly Entertaining Streamer | I stream Dead By Daylight and every so often variety over on Twitch! You can check out my channel trailer above, or just stop by for some laughs! |
 | Voice Acting & Lore Reading | Dead By Daylight lore in story format that you can go to sleep to. You can check out my latest video in the featured section below, or hop over to my YouTube for lore and helpful DBD shorts by clicking the thumbnail above! | [View →](https://www.youtube.com/@realslowloris) |
-| Emotes & Badges | Does your Twitch chat need spicing up? I do hand painted emotes and sub badges, if you’re in need! | [View →](/images/slow-badges.png) |
+| Emotes & Badges | Does your Twitch chat need spicing up? I do hand painted emotes and sub badges, if you’re in need! | [View →](images/slow-badges.png) |
 
 ## Technical skills demonstrated
 
@@ -59,11 +56,12 @@ For my site, I pursued a playful contrast with a cozy aesthetic.
 
 ### Assets
 
-[List any images, icons or other assets you did not make]
+Everything, except fonts was created by me. Fonts were from Adobe Fonts.
 
 ### Tutorials and resources
 
-[Any tutorials or other resources that helped]
+-animista.net
+-class workshops for the form.
 
 ### AI assistance
 
@@ -83,4 +81,4 @@ Besides these projects, I've had Claude create me a [Cheat Sheet](https://claude
 
 ---
 
-© 2026 [Your Name]. Built for DESN 368 at Eastern Washington University.
+© 2026 Slow Loris Designs. Built for DESN 368 at Eastern Washington University.

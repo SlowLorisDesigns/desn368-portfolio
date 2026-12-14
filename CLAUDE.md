@@ -151,6 +151,13 @@ HALF-DONE / NEXT (in order):
    row on desktop), Featured (iframe: width 100%, aspect-ratio
    16/9, border 0), Contact form, Curiosity easter egg, footer.
 5. Animations (animation-plan.md) + reduced motion.
+IF TIME (after required items; user asked me to remind them):
+- "Be Original, Be You" (.rainbow-bold-pop) and, less visibly,
+  "Welcome to" (.sherbert-bold-pop) look chopped/square at the
+  letter edges. Likely cause: background-clip: text only paints
+  inside the element's padding box, so ink past it is cut off.
+  Try more padding-inline. Also .rainbow-bold-pop has
+  padding-bottom AND a later padding shorthand (shorthand wins).
 6. Required extras: favicon, reflection.html (see REFLECTION NOTES),
    README notes, CHECKLIST.md, test Web3Forms send, deploy check.
 
@@ -340,3 +347,27 @@ end of each session and add new items):
   - Flex squishes what it CAN: a `white-space: nowrap` neighbor
     won't shrink, so an img gets squeezed. `flex-shrink: 0` = "don't
     squish me".
+- TEXT ON AN ABSOLUTE IMAGE BOX (e.g. "...Or Whatever" on the moon):
+  - The box gets `position: absolute` (+ the image as a background).
+  - Wrap the words in a `<span class="...-text">` and style/rotate
+    the SPAN, so the image and the text can be adjusted separately.
+  - The inner text does NOT need absolute: flex on the box
+    (align-items + justify-content) centers it. Nudge it with
+    padding on the box.
+  - Absolute = "pull this out of the flow and pin it". Only the
+    thing being pinned needs it.
+  - Bonus: `rotate` doesn't work on a plain inline span, but a
+    child of a flex box acts like a block, so it works there.
+- CENTERING: `text-align: center` centers text INSIDE a wide box.
+  `margin-inline: auto` centers the BOX itself (needs a set width,
+  `fit-content`, or a block img). A fit-content box has no spare
+  room, so text-align does nothing there.
+- GRADIENT TEXT looks "cut short" (missing colors)? The box is
+  wider than the text, so the gradient spreads over empty space.
+  Fix: `width: fit-content` (+ `margin-inline: auto` to center).
+- SPACING: `letter-spacing` = between every letter; `word-spacing`
+  = between words only (adds ON TOP of the normal space, start at
+  0.05–0.15em).
+- LONELY WORD on the last line of short text (headings, taglines):
+  `text-wrap: balance;` evens out the line lengths. Not for long
+  paragraphs.

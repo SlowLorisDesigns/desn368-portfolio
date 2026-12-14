@@ -1,8 +1,18 @@
-/* ========== 1. RESET ========== */
+/*
+==================================
+============ 1. RESET ============
+==================================
+*/ /*Leave margin alone, doofus.*/
+
 * {
+  /*Remember, asterisks means everything*/
   margin: 0;
 }
-/* ========== 2. VARIABLES ========== */
+/*
+==================================
+========== 2. VARIABLES ==========
+==================================
+*/
 :root {
   /* page background color */
   --page-bg: hsl(233 76% 25%);
@@ -23,7 +33,12 @@
   --text: hsl(169 27% 92%);
 }
 
-/* ========== 3. BASE ELEMENTS ========== */
+/*
+==================================
+======== 3. BASE ELEMENTS ========
+==================================
+*/ /*bg, font, image size */
+
 html {
   scroll-behavior: smooth;
 }
@@ -47,18 +62,53 @@ img {
   height: auto;
   max-width: 100%;
 }
-a,
-a:not([class]) {
-  color: var(--accent);
+a:link {
+  color: var(--stroke-2);
+}
+a:visited {
+  color: var(--stroke-1);
+}
+a:hover {
+  color: #ffff4e;
+}
+a:active {
+  color: #ef5cd4;
+}
+
+a.cta {
+  transition: scale 0.3s ease;
+}
+a.cta:hover,
+a.cta:focus-visible {
+  scale: 1.03; /* CTA grows a little when touched */
 }
 .cta-tag {
-  rotate: -11deg;
+  /*THIS IS ONLY FOR THE MOON - If you want to adjust the text, go to ct-tag-text below*/
+  rotate: 1.5deg;
+  position: absolute; /* position is inside of .cta-wrap  - removes it from flow, so I can control it*/
+  right: 0;
+  top: 70%; /*Percentage from the top of the container the moon rests - if you change this, you will have to adjust rotation*/
+  width: 24%;
+  aspect-ratio: 1; /* square box, same shape as the moon */
+  background-image: url("../assets/images/body/moon-bg.png");
+  background-size: contain; /* whole moon fits, no cropping */
+  background-repeat: no-repeat;
+  display: flex; /* centers the text on the moon */
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding-top: 0.5em; /* pushes the text down within the moon- remember to adjust the rotation in cta-tag-text*/
+  padding-left: 0.5em; /* pushes the text from the left within the moon - remember to adjust the rotation in cta-tag-text*/
 }
 
 /* a:not([class]) beats the reset's link rule */
 
-/* ========== 4. REGIONS (in page order) ========== */
-/* header → intro → gallery → ... → footer */
+/*
+==================================
+=== 4. REGIONS (in page order) ===
+==================================
+*/ /* header → ... → footer */
+
 header,
 main > section,
 nav {
@@ -66,7 +116,7 @@ nav {
   max-width: 95em;
   margin-inline: auto;
   margin-block: 2em;
-  margin-block: 2em 5em;
+  margin-block: 1.5em 1.5em;
 }
 header {
   display: flex;
@@ -77,6 +127,7 @@ header {
 }
 #hero {
   margin-top: 0;
+  margin-bottom: 0.7em;
 }
 header.panel {
   padding-block: 4%;
@@ -105,50 +156,117 @@ header.panel {
   justify-content: center;
   text-align: center;
 }
+
 .cta-wrap {
+  /*The home of C2A, so the moon knows its relative parent*/
   position: relative;
-  margin-top: 0.5em;
-} 
+  margin-top: 0.6em; /*How much space between the top border of the C2A and the hero - if you change this, tweak the desktop as well*/
+}
+
 a.cta {
+  /*Settings for C2A size and positioning, including links*/
   display: block;
-  width: 85%;
-  border-radius: 1.5rem 0.8rem 3rem 1.5rem;
-  padding: 2rem;
+  width: 90%; /*How far over the C2A box can go within the confines of the overall page margins*/
+  border-radius: 1.5rem 0.8rem 2.5rem 1.5rem; /*Corner curves - bigger=more spread Top Left-Top Right-Bottom Right-Bottom Left*/
+  padding: 0.5rem; /*Empty Space AROUND "Don't Let your Dreams" - adjusthing this may require curve adjust*/
   text-align: center;
-  text-decoration: none;
+  text-decoration: none; /*Links within the C2 Have their own style and no decoration*/
 }
+
 .cta span {
+  /*Settings for span within the C2A, so the gradient can roll over the text*/
   display: block;
 }
-/* ========== 5. REUSABLE COMPONENTS ========== */
-/* .photo-card, .entry, .button ... */
+
+nav {
+  /*Main nav positioning and size*/
+  width: 68%; /* forces nav to end before the moon */
+  margin-left: 5%; /* lines up with the bottom of the CTA - don't let your dreams be dreams */
+  margin-top: 0.5em; /* yoinks the nav up closer to CTA and next to the moon*/
+  margin-bottom: 0.2em; /* overrides the shared 5em */
+}
+
+nav ul {
+  /*Formatting for the entire unordered list inside the nav*/
+  display: flex; /* loris nav in a row, not stacked */
+  justify-content: space-around; /* even space around each loris */
+  list-style: none; /* goodbye stupid bullet points */
+  padding: 0; /* removes the default list indent */
+}
+
+nav li {
+  /*Formatting for all items within each list item inside the nav*/
+  flex: 1; /* All  nav icons have equal space around and this will adutomatically adjust based on screen width*/
+}
+
+nav img {
+  /*Formatting specifically for the images inside the nav*/
+  width: 90%; /* 90% of its slot within the list items - must target img avoid it being 90% of the images size */
+  margin-inline: auto; /* centers the icon in its slot */
+}
+#about {
+  margin-top: 1em; /* only About, so the other sections keep 2em */
+}
+/*
+==================================
+===== 5. REUSABLE COMPONENTS =====
+==================================
+*/ /* .photo-card, .button ... */
+
 .panel {
+  /*Smokey black-darkblue gaussian background panels*/
   background-image: linear-gradient(var(--panel-1) 30%, var(--panel-2));
-  border: 0.2rem solid var(--stroke-1);
+  border: 0.11rem solid var(--stroke-1);
   border-radius: 1.5rem;
   backdrop-filter: blur(0.7em);
   padding: 1rem;
 }
+
 .panel-label {
-  /* the section labels, only slightly different*/
+  /* the section labels - about...projects, etc., - to adjust the text, go to panel-label span*/
   width: fit-content;
   margin-top: -2em;
   margin-bottom: 1em;
   padding: 0.25em 1.5em;
 }
+
 .panel-pill {
   /* slight tweaks for nav */
-
   border-radius: 100vmax; /* roundest possible corners */
-  padding: 0.25em 1em; /* thin boy */
-}
-.avatar {
-  /*change size of loris avatar*/
-  width: 25%;
+  padding: 0.25em 0.4em; /* thin boy */
 }
 
-/* ========== 6. UTILITIES ========== */
-/* .sr-only, .rainbow ... */
+.avatar {
+  /*loris flashlight gif*/
+
+  width: 25%; /*change size of loris avatar*/
+}
+.avatar,
+.me {
+  filter: drop-shadow(
+    -0.26em 0.24em 0.09em rgb(0 0 0 / 0.56)
+  ); /* soft circle shadow */
+}
+.peek {
+  /*peeking Loris gif*/
+  display: none; /* TEMP: hidden until the peek is styled */
+}
+.me {
+  width: 40%; /* avatar is 25%, so this is about 12% bigger */
+  margin-inline: auto; /* centers it */
+}
+input:focus,
+select:focus,
+textarea:focus {
+  outline: 0.15em solid var(--stroke-2);
+  outline-offset: 0.15em;
+}
+/* 
+==================================
+========== 6. UTILITIES ==========
+==================================
+*/ /* .sr-only, .rainbow ... */
+
 .left {
   /*To move labels left*/
   margin-right: auto;
@@ -162,10 +280,16 @@ a.cta {
   margin-left: auto;
 }
 
-/*TEXT STYLE UTILITIES*/
+/*
+=================================
+========== TEXT STYLES ==========
+=================================
+*/
+
 .caps {
   text-transform: uppercase;
 }
+
 .sherbert-pop {
   /*One of a kind text*/
   font-family: var(--font-pop);
@@ -204,15 +328,15 @@ a.cta {
     drop-shadow(0 0.07em 0 #000) drop-shadow(0 0.055em 0 #c05bd0)
     drop-shadow(0 0.11em 0 #000);
 }
+
 .name {
   /*Slow Loris Designs*/
   font-family: var(--font-gelato);
   font-size: 2.1em;
   letter-spacing: -0.05em;
 
-  /* gradient text */
   background-image: linear-gradient(
-    270deg,
+    /* gradient text */ 270deg,
     #ffff4e 0%,
     #00bae4 50%,
     #ef5cd4 100%
@@ -231,13 +355,41 @@ a.cta {
     drop-shadow(-0.008em 0.06em 0 #192b4b) drop-shadow(0 0.04em 0 #c250ad)
     drop-shadow(0 0.032em 0 #ffff38) drop-shadow(0 0.06em 0 #000);
 }
+.rainbow-pastel-pop {
+  font-family: var(--font-pop);
+  font-size: 0.9em;
+  line-height: 1.35;
+  letter-spacing: 0.08em;
+  text-align: center;
+  width: fit-content; /* gradient lands on the text, not empty space */
+  margin-inline: auto; /* centers the box */
+  padding: 0.2em 0.3em; /* room for the outline */
+  text-wrap: balance; /* evens out the line lengths */
+  word-spacing: 0.3em; /*extra space between words*/
+
+  background-image: linear-gradient(
+    270deg,
+    #80dc98 0%,
+    #0cc3f7 50.44%,
+    #b993e7 100.89%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(0.031em 0 0 #000) drop-shadow(-0.031em 0 0 #000)
+    drop-shadow(0 0.031em 0 #000) drop-shadow(0 -0.031em 0 #000)
+    drop-shadow(0.031em 0 0.005em #000) drop-shadow(-0.031em 0 0.005em #000)
+    drop-shadow(0 0.031em 0.005em #000) drop-shadow(0 -0.031em 0.005em #000)
+    drop-shadow(0 0.075em 0 #000) drop-shadow(0 0.063em 0 #5293de)
+    drop-shadow(0 0.05em 0 #000);
+}
 .rainbow-bold-pop {
-  /*Be original text*/
+  /*Be Original, Be You text*/
   display: block;
   font-family: var(--font-pop);
   font-size: 1.2em;
   line-height: 1;
-  padding: 0.1em;
   padding-bottom: 0.25em;
 
   background-image: linear-gradient(
@@ -249,6 +401,7 @@ a.cta {
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  padding: 0.3em 0.15em;
 
   filter: drop-shadow(0.061em 0 0 #000) drop-shadow(-0.061em 0 0 #000)
     drop-shadow(0 0.061em 0 #000) drop-shadow(0 -0.061em 0 #000)
@@ -257,76 +410,307 @@ a.cta {
     drop-shadow(-0.011em 0.083em 0 #192b4b) drop-shadow(0 0.056em 0 #c250ad)
     drop-shadow(0 0.044em 0 #ffff38) drop-shadow(0 0.083em 0 #000);
 }
-.cta-text { /*Don't let your dreams be dreams*/
-  font-family: var(--font-gelato);
 
+.cta-text {
+  /*Don't let your dreams be dreams*/
+  font-family: var(--font-gelato);
+  font-size: 1.8em;
   line-height: 1.24;
   padding: 0.1em 0.2em;
 
-  background-image: linear-gradient(180deg, #ffff33 8.75%, #00bae4 50.1%, #ef5cd4 91.45%);
+  background-image: linear-gradient(
+    180deg,
+    #ffff33 8.75%,
+    #00bae4 50.1%,
+    #ef5cd4 91.45%
+  );
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
 
-  filter:
-    drop-shadow(0 0.06em 0 #000)
-    drop-shadow(0 0.03em 0 #8e3fef)
+  filter: drop-shadow(0 0.06em 0 #000) drop-shadow(0 0.03em 0 #8e3fef)
     drop-shadow(0 0.05em 0 #000);
 }
-/* ========== 7. MEDIA QUERIES (always last) ========== */
 
-/* phones */
+.cta-tag-text {
+  /*"...or whatever" text inside the moon*/
+  rotate: -30deg; /*Rotate the text, more negative tilts further left*/
+  font-family: var(--font-pop);
+  font-size: 0.8em;
+  line-height: 1.1;
+  text-align: right;
+  padding: 0.2em 0.3em; /* space to avoid the style getting cut off */
+  /*TO MOVE THE TEXT AROUND THE MOON, GO TO THE PARENT cta-tag*/
+
+  background-image: linear-gradient(
+    0deg,
+    #ffff4e 0%,
+    #00bae4 50%,
+    #ef5cd4 100%
+  );
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(0.03em 0 0 #000) drop-shadow(-0.03em 0 0 #000)
+    drop-shadow(0 0.03em 0 #000) drop-shadow(0 -0.03em 0 #000)
+    drop-shadow(0.03em 0 0.005em #000) drop-shadow(-0.03em 0 0.005em #000)
+    drop-shadow(0 0.03em 0.005em #000) drop-shadow(0 -0.03em 0.005em #000)
+    drop-shadow(0 0.075em 0 #000) drop-shadow(0 0.038em 0 #8e3fef)
+    drop-shadow(0 0.063em 0 #000);
+}
+
+.panel-label span {
+  /*Text settings for Section labels, Services, Featured, Projects...*/
+  font-size: 2em;
+}
+#about h2 {
+  /*Hi There, I'm Loris - slightly different H2*/
+  font-size: 1.7em;
+  line-height: 1;
+  width: fit-content;
+  margin-inline: auto; /* Since you used "fit-content", you can't use align, you have to use this to center the text*/
+  padding-bottom: 0.3em; /*Moves the below text a little away from the h2*/
+
+  filter: drop-shadow(0.037em 0 0 #000) drop-shadow(-0.037em 0 0 #000)
+    drop-shadow(0 0.037em 0 #000) drop-shadow(0 -0.037em 0 #000)
+    drop-shadow(0.037em 0 0.005em #000) drop-shadow(-0.037em 0 0.005em #000)
+    drop-shadow(0 0.037em 0.005em #000) drop-shadow(0 -0.037em 0.005em #000)
+    drop-shadow(-0.007em 0.05em 0 #192b4b) drop-shadow(0 0.033em 0 #c250ad)
+    drop-shadow(0 0.027em 0 #ffff38) drop-shadow(0 0.05em 0 #000);
+}
+
+#about p {
+  text-align: center; /*Text fills the width of the box, so I can use align again*/
+}
+#about p:not([class]) {
+  font-size: 0.8em;
+  font-weight: 600;
+  line-height: 1.25;
+  text-align: center;
+  margin-top: 1em; /* space between paragraphs */
+
+  filter: drop-shadow(0.025em 0 0 #000) drop-shadow(-0.025em 0 0 #000)
+    drop-shadow(0 0.025em 0 #000) drop-shadow(0 -0.025em 0 #000)
+    drop-shadow(0.025em 0 0.005em #000) drop-shadow(-0.025em 0 0.005em #000)
+    drop-shadow(0 0.025em 0.005em #000) drop-shadow(0 -0.025em 0.005em #000)
+    drop-shadow(0 0.063em 0 #000);
+}
+
+/*
+====================================
+=========== 7. KEYFRAMES ===========
+====================================
+*/
+
+@keyframes swirl-in {
+  from {
+    rotate: -540deg;
+    scale: 0;
+    opacity: 0;
+  }
+  to {
+    rotate: 0deg;
+    scale: 1;
+    opacity: 1;
+  }
+}
+.avatar {
+  animation: swirl-in 1.5s ease-out both;
+}
+/*
+====================================
+== 8. MEDIA QUERIES (always last) ==
+====================================
+*/
+
+/* 
+========== 
+========== 
+==PHONES== 
+========== 
+========== 
+*/
+
 @media (min-width: 40em) {
   /*tablet and up will stack showcases*/
 }
-/* desktop */
+
+/* 
+=========== 
+=========== 
+==DESKTOP==
+=========== 
+=========== 
+*/
+
 @media (min-width: 64em) {
   /*desktop will have showcases side by side*/
+
+  /* 
+=====================================
+====== REGIONS (in page order) ======
+=====================================
+*/ /* header → ... → footer */
+
   body {
-    background-image: url("../assets/images/planet-bg.jpg");
+    background-image: url("../assets/images/planet-bg.jpg"); /*MUCH BIGGER version of the background*/
     background-size: 80em auto;
+    margin-top: em;
   }
+  #about {
+    margin-top: 1em; /* only About, so the other sections keep 2em */
+  }
+  header,
+  main > section,
+  nav {
+    width: 90%;
+    max-width: 95em;
+    margin-inline: auto;
+    margin-block: 2.5em;
+    margin-block: 2em 3em;
+  }
+
+  header {
+    margin-bottom: 1.5em; /*Header margin is special, because it doesn't have the need for label space - i.e "About...Services.."*/
+    gap: 1.5em;
+  }
+
+  .panel {
+    /*Smokey black-darkblue gaussian background panels*/
+    border: 0.2rem solid var(--stroke-1); /*border stroke*/
+  }
+
+  .hero-row p {
+    /*The paragraph within the Hero row - be original*/
+    padding: 1rem 1.5rem; /*proper desktop padding for - be original*/
+  }
+
+  .hero-row {
+    /*Items lined up on the Hero row*/
+    gap: 1.5em; /*Space between h1 and the paragraph*/
+  }
+
+  .cta-wrap {
+    /*The entire container for one-of-a-kind and be original*/
+    margin-top: 1.5em;
+  }
+
+  nav {
+    /*Nav size and positioning*/
+    width: 62%; /* forces nav to end before the moon */
+    margin-left: 10%; /* lines up with the bottom of the CTA - don't let your dreams be dreams */
+    margin-top: 1.5em; /* yoinks the nav up closer to CTA and next to the moon*/
+  }
+
+  nav img {
+    /*The loris nav icons*/
+    width: 60%; /* even less chonky boy icons, so nav matches mockup*/
+  }
+
+  /* 
+====================================
+======= REUSABLE COMPONENTS  =======
+====================================
+*/ /*Items or hud elements*/
+
+  .panel-pill {
+    /* slight tweaks for nav */
+    border-radius: 85vmax; /* slightly less round corners, but much more than the rest */
+    padding: 0.5em 0.5em; /* less thin boy */
+  }
+
+  .avatar {
+    /*Loris gif settings*/
+    width: 25%;
+  }
+
+  a.cta {
+    /*Call to Action background border shape*/
+    border-radius: 1.5rem 1rem 9.5rem 1.5rem;
+  }
+
+  .cta-tag {
+    /*Settings for the moon background element*/
+    rotate: -10deg; /*Moon shape rotate - more negative tilts it more left*/
+    top: 55%; /*55% from the top, increase this to give yourself more padding under C2A*/
+    width: 21%; /*How chonky is your moon based on the percentage of the C2A container it's taking up?*/
+    padding-top: 1em; /*Push the text down within the moon*/
+  }
+  .me {
+    padding-top: 1.5em; /*pushes my picture a little from the top border of the about section*/
+    width: 35%; /*let it grow a little less than mobile, cause my head is huge */
+  }
+  /*
+====================================
+============ UTILITIES =============
+====================================
+*/ /* .sr-only, .rainbow ... */
+
+  /*
+=================================
+========== TEXT STYLES ==========
+=================================
+*/
   .sherbert-pop {
+    /*Formatting for "One-Of-A-Kind..."*/
     font-size: 1.3em;
     line-height: 1.1;
   }
   .sherbert-bold-pop {
+    /*Formatting for "Welcome To"*/
     font-size: 3.5em;
+  }
+  .rainbow-pastel-pop {
+    font-size: 2.4em;
   }
   .rainbow-bold-pop {
+    /*Formatting for "Be Original, Be You"*/
     font-size: 3.5em;
   }
+
   .name {
+    /*Formatting for "Slow Loris Designs"*/
     font-size: 10em;
   }
-  .avatar {
-    width: 25%;
+
+  .cta-text {
+    /*Formatting for "Don't Let Your Dreams Be Dreams"*/
+    font-size: 7.5em;
   }
-  header {
-    margin-bottom: 1em;
-    gap: 1em;
+
+  .cta-tag-text {
+    /*Formatting for "or whatever" text inside the moon*/
+    rotate: -30deg; /*Rotating moon text, so it lines up within the shape, more negative is further left*/
+    font-size: 3em;
   }
-  .panel {
-    /*come back to this*/
+  .panel-label span {
+    /*Category label font settings*/
+    font-size: 2em;
   }
-  .hero-row p {
-    padding: 1rem 1.5rem; /*proper desktop padding for be original*/
+  #about h2 {
+    /*Hi there, I'm Loris - Slightly different H2*/
+    font-size: 4.5em;
+    padding-bottom: 0.3em; /*Moves the below text a little away from the h2*/
   }
-  .hero-row {
-    gap: 0.5em;
+  #about p {
+    padding-bottom: 0.3em; /*Moves the below text a little away from the h2*/
   }
-  .cta-wrap {
-  margin-top: 1em;
-} 
-.cta-text {
-    font-size: 4em;
+  #about p:not([class]) {
+    /*The non-rainbow body font*/
+    font-size: 1.9em;
+    text-wrap: balance;
+  }
 }
-a.cta {
-  border-radius: 1.5rem 1rem 9.5rem 1.5rem;
-}
-}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
+  }
+  .avatar {
+    animation: none;
+  }
+  a.cta {
+    transition: none;
   }
 }
