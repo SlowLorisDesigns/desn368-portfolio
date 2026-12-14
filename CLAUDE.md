@@ -229,6 +229,10 @@ Don't-forget list (user asked me to track these):
     than the blue mockup panels, so they switched all panels to it
     (--panel-1/2 changed to near-black, low opacity).
   - Arrows are low quality on purpose (90s web look).
+  - Dropped the pill backgrounds behind the section labels
+    (Services, Projects...): "they made me want to snap my
+    keyboard" (user's words, 12-14). The outlined text reads fine
+    on its own, and it's one less shape competing with the panels.
 - REMIND near the end: favicon (user's last priority).
 - REMIND: update the user's CSS starter template (cheat sheet)
   with these 3 changes:

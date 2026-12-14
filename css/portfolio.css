@@ -277,9 +277,19 @@ textarea {
   width: fit-content;
   margin-top: -2em;
   margin-bottom: 1em;
-  padding: 0.25em 1.5em;
+  padding: 1em 1em; 
 }
-
+.panel-label.left {
+  margin-left: -2.5rem; /* cancels the section's 1rem padding */
+   margin-top: -4.6rem;
+}
+.panel-label.right {
+  margin-right: -2.5rem;
+  margin-top: -4.6rem;
+}
+.panel-label.mid {
+  margin-top: -4.5rem;
+}
 .panel-pill {
   /* slight tweaks for nav */
   border-radius: 100vmax; /* roundest possible corners */
@@ -581,6 +591,9 @@ textarea:focus {
 
 .panel-label span {
   /*Text settings for Section labels, Services, Featured, Projects...*/
+    display: block;
+  padding: 0 0.1em; /* removes .name's tall top/bottom padding */
+  line-height: 1.3;  /* optical centering: shadows add weight below */
   font-size: 2em;
 }
 #about h2 {
@@ -859,9 +872,22 @@ textarea:focus {
     rotate: -30deg; /*Rotating moon text, so it lines up within the shape, more negative is further left*/
     font-size: 3em;
   }
+  .panel-label.left {
+  margin-left: -3rem; /* cancels the section's 1rem padding */
+   margin-top: -8rem;
+}
+.panel-label.right {
+  margin-right: -3rem;
+  margin-top: -8rem;
+}
+.panel-label.mid {
+  margin-top: -8rem;
+}
   .panel-label span {
     /*Category label font settings*/
-    font-size: 2em;
+    font-size: 4em;
+    padding: 0em 0.1em; /* removes .name's tall top/bottom padding */
+  line-height: 1.3;
   }
   #about h2 {
     /*Hi there, I'm Loris - Slightly different H2*/
