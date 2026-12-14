@@ -375,6 +375,10 @@ end of each session and add new items):
 - SPACING: `letter-spacing` = between every letter; `word-spacing`
   = between words only (adds ON TOP of the normal space, start at
   0.05–0.15em).
+- LEAKING MARGIN: a child's margin escapes its parent when the
+  parent has no padding/border on that side. Mystery gap the
+  Inspector doesn't show? Check the LAST child's bottom margin
+  (12-14: nav's 6em leaked out of #hero on desktop).
 - YOUTUBE EMBED shows "Error 153" when the page is opened as a
   local file (address starts with file:///). Not a bug: test on
   the live site (or Live Server).

@@ -115,7 +115,7 @@ nav {
   width: 90%;
   max-width: 95em;
   margin-inline: auto;
-  margin-block: 2em;
+
   margin-block: 1.5em 1.5em;
 }
 header {
@@ -740,15 +740,18 @@ textarea:focus {
     width: 90%;
     max-width: 95em;
     margin-inline: auto;
-    margin-block: 2.5em;
-    margin-block: 2em 3em;
+
+    margin-block: 2em 6em;
   }
 
   header {
     margin-bottom: 1.5em; /*Header margin is special, because it doesn't have the need for label space - i.e "About...Services.."*/
     gap: 1.5em;
   }
-
+header.panel {
+  padding-block: 2em;
+  gap: 1em;
+}
   .panel {
     /*Smokey black-darkblue gaussian background panels*/
     border: 0.2rem solid var(--stroke-1); /*border stroke*/
@@ -766,14 +769,15 @@ textarea:focus {
 
   .cta-wrap {
     /*The entire container for one-of-a-kind and be original*/
-    margin-top: 1.5em;
+    margin-top: 2em;
   }
 
   nav {
     /*Nav size and positioning*/
     width: 75%; /* forces nav to end before the moon */
     margin-left: 3%; /* lines up with the bottom of the CTA - don't let your dreams be dreams */
-    margin-top: 1.5em; /* yoinks the nav up closer to CTA and next to the moon*/
+    margin-top: 2em; /* yoinks the nav up closer to CTA and next to the moon*/
+        margin-bottom: 0.2em; /* stops the shared 6em from applying */
   }
 
   nav img {
@@ -911,6 +915,7 @@ textarea:focus {
   }
   #about {
     padding-top: 2em;
+    margin-top: 3.5em;
   }
   .showcase h3 {
     font-size: 3.2em;
