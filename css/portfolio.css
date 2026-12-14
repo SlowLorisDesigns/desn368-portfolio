@@ -142,7 +142,6 @@ header.panel {
   display: flex;
   align-items: stretch;
   gap: 0.5em;
-
 }
 .hero-row h1 {
   flex: 1;
@@ -209,9 +208,8 @@ nav img {
   margin-top: 1em; /* only About, so the other sections keep 2em */
 }
 
-
 form label {
-  display: block;/*Label sits above, not within the field.*/
+  display: block; /*Label sits above, not within the field.*/
   margin-bottom: 0.25em;
 
   font-family: var(--font-pop);
@@ -242,23 +240,23 @@ input,
 select,
 textarea {
   width: 100%;
-  font: inherit;                    /* Makes the fields use the body font*/
+  font: inherit; /* Makes the fields use the body font*/
   color: var(--text);
   background-color: var(--panel-1);
   border: 0.11rem solid var(--stroke-2);
   border-radius: 0.75rem;
   padding: 0.5em 0.75em;
 }
-  .contact-row {
-    display: flex;
-    gap: 1em;
-  }
-  .contact-row p {
-    flex: 1;
-  }
-  .contact-row p:first-child { 
-    flex: 0 0 40%; 
-  }
+.contact-row {
+  display: flex;
+  gap: 1em;
+}
+.contact-row p {
+  flex: 1;
+}
+.contact-row p:first-child {
+  flex: 0 0 40%;
+}
 /*
 ==================================
 ===== 5. REUSABLE COMPONENTS =====
@@ -318,10 +316,11 @@ textarea:focus {
   flex-direction: column; /* stacked on phones */
   gap: 2em;
 }
-  .showcase-before {
-  display: none;              /* TEMPORARILY HIDDING TILL I HAVE MORE TIME TO COMPLETE IT -  card backs, for the flip animation later */
+.showcase-before {
+  display: none; /* TEMPORARILY HIDDING TILL I HAVE MORE TIME TO COMPLETE IT -  card backs, for the flip animation later */
 }
-.showcase-after img {       /* centering the thumbnails */
+.showcase-after img {
+  /* centering the thumbnails */
   margin-inline: auto;
 }
 .featured-video iframe {
@@ -330,10 +329,8 @@ textarea:focus {
   height: auto; /* lets aspect-ratio decide the height */
   aspect-ratio: 16 / 9; /* YouTube shape */
   border: 0.11rem solid var(--stroke-1);
- margin-inline: auto;
- filter: drop-shadow(
-    -0.26em 0.20em 0.09em rgb(0 0 0 / 0.56)
-  ); 
+  margin-inline: auto;
+  filter: drop-shadow(-0.26em 0.2em 0.09em rgb(0 0 0 / 0.56));
 }
 /* 
 ==================================
@@ -353,19 +350,33 @@ textarea:focus {
   /*To move labels right*/
   margin-left: auto;
 }
-.pink { color: #f992f4; }
-.purple { color: #b899e5; }
-.blue { color: #40a1e0; }
-.light-blue { color: #19c1d5; }
-.green { color: #80dc98; }
-.yellow { color: #ebf799; }
+.pink {
+  color: #f992f4;
+}
+.purple {
+  color: #b899e5;
+}
+.blue {
+  color: #40a1e0;
+}
+.light-blue {
+  color: #19c1d5;
+}
+.green {
+  color: #80dc98;
+}
+.yellow {
+  color: #ebf799;
+}
 
 .sr-only {
   position: absolute;
   width: 1px;
   height: 1px;
   overflow: hidden;
-  clip-path: inset(50%); /*Hides it, but makes it still readable for screen reader */
+  clip-path: inset(
+    50%
+  ); /*Hides it, but makes it still readable for screen reader */
   white-space: nowrap;
 }
 /*
@@ -443,7 +454,8 @@ textarea:focus {
     drop-shadow(-0.008em 0.06em 0 #192b4b) drop-shadow(0 0.04em 0 #c250ad)
     drop-shadow(0 0.032em 0 #ffff38) drop-shadow(0 0.06em 0 #000);
 }
-.green-bold-pop { /*Sleep By Daylight*/
+.green-bold-pop {
+  /*Sleep By Daylight*/
   font-family: var(--font-pop);
   font-size: 1.4em;
   line-height: 1.34;
@@ -603,7 +615,7 @@ textarea:focus {
     drop-shadow(0 0.025em 0.005em #000) drop-shadow(0 -0.025em 0.005em #000)
     drop-shadow(0 0.063em 0 #000);
 }
-  .showcase h3 {
+.showcase h3 {
   font-family: var(--font-gelato);
   font-size: 2.3em;
   line-height: 1.05;
@@ -611,7 +623,7 @@ textarea:focus {
   width: fit-content; /* allows left-right-mid placement*/
   padding: 0.2em 0.3em; /* makes space for chonky outline. */
   margin-inline: auto; /* centers it over the cards */
-word-spacing: 0em;
+  word-spacing: 0em;
 
   filter: drop-shadow(0.031em 0 0 #000) drop-shadow(-0.031em 0 0 #000)
     drop-shadow(0 0.031em 0 #000) drop-shadow(0 -0.031em 0 #000)
@@ -635,7 +647,11 @@ word-spacing: 0em;
     drop-shadow(-0.063em 0.063em 0.021em rgb(0 0 0 / 0.25));
 }
 
-#about, #services, #projects, #contact, #curiosity {
+#about,
+#services,
+#projects,
+#contact,
+#curiosity {
   padding-bottom: 2em;
 }
 #about {
@@ -751,12 +767,12 @@ word-spacing: 0em;
     /*The loris nav icons*/
     width: 60%; /* even less chonky boy icons, so nav matches mockup*/
   }
-    form label {
+  form label {
     font-size: 1.8em;
   }
   label[for="message"] {
-  text-align: left;
-}
+    text-align: left;
+  }
 
   /* 
 ====================================
@@ -791,7 +807,7 @@ word-spacing: 0em;
     padding-top: 1.5em; /*pushes my picture a little from the top border of the about section*/
     width: 35%; /*let it grow a little less than mobile, cause my head is huge */
   }
-    .cards {
+  .cards {
     flex-direction: row; /* side by side */
   }
   .showcase {
@@ -817,11 +833,11 @@ word-spacing: 0em;
     /*Formatting for "Welcome To"*/
     font-size: 3.5em;
   }
-    .green-bold-pop {
+  .green-bold-pop {
     font-size: 4em;
   }
   .rainbow-pastel-pop {
-    font-size: 2.0em;
+    font-size: 2em;
   }
   .rainbow-bold-pop {
     /*Formatting for "Be Original, Be You"*/
@@ -860,25 +876,24 @@ word-spacing: 0em;
     font-size: 1.9em;
     text-wrap: balance;
   }
-   font-size: 1.5em;
-}
-#about, #services, #projects, #contact, #curiosity {
-  padding-bottom: 2.5em;
-}
-#about {
-  padding-top: 2em;
-}
-
-    .showcase h3 {
+  #about,
+  #services,
+  #projects,
+  #contact,
+  #curiosity {
+    padding-bottom: 2.5em;
+  }
+  #about {
+    padding-top: 2em;
+  }
+  .showcase h3 {
     font-size: 3.2em;
   }
   .showcase p {
-  font-size: 1.5em;
-  line-height: 1.1;
+    font-size: 1.5em;
+    line-height: 1.1;
   }
-  
 }
-
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
