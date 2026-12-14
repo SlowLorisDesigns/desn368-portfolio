@@ -142,6 +142,7 @@ header.panel {
   display: flex;
   align-items: stretch;
   gap: 0.5em;
+
 }
 .hero-row h1 {
   flex: 1;
@@ -180,9 +181,9 @@ a.cta {
 
 nav {
   /*Main nav positioning and size*/
-  width: 68%; /* forces nav to end before the moon */
-  margin-left: 5%; /* lines up with the bottom of the CTA - don't let your dreams be dreams */
-  margin-top: 0.5em; /* yoinks the nav up closer to CTA and next to the moon*/
+  width: 73%; /* forces nav to end before the moon */
+  margin-left: 2%; /* lines up with the bottom of the CTA - don't let your dreams be dreams */
+  margin-top: 0.8em; /* yoinks the nav up closer to CTA and next to the moon*/
   margin-bottom: 0.2em; /* overrides the shared 5em */
 }
 
@@ -260,6 +261,11 @@ select:focus,
 textarea:focus {
   outline: 0.15em solid var(--stroke-2);
   outline-offset: 0.15em;
+}
+.cards {
+  display: flex;
+  flex-direction: column; /* stacked on phones */
+  gap: 2em;
 }
 /* 
 ==================================
@@ -598,8 +604,8 @@ textarea:focus {
 
   nav {
     /*Nav size and positioning*/
-    width: 62%; /* forces nav to end before the moon */
-    margin-left: 10%; /* lines up with the bottom of the CTA - don't let your dreams be dreams */
+    width: 75%; /* forces nav to end before the moon */
+    margin-left: 3%; /* lines up with the bottom of the CTA - don't let your dreams be dreams */
     margin-top: 1.5em; /* yoinks the nav up closer to CTA and next to the moon*/
   }
 
@@ -640,6 +646,15 @@ textarea:focus {
   .me {
     padding-top: 1.5em; /*pushes my picture a little from the top border of the about section*/
     width: 35%; /*let it grow a little less than mobile, cause my head is huge */
+  }
+    .cards {
+    flex-direction: row; /* side by side */
+  }
+  .showcase-before {
+  display: none; /* TEMPORARILY HIDDING TILL I HAVE MORE TIME TO COMPLETE IT -  card backs, for the flip animation later */
+}
+  .showcase {
+    flex: 1; /* 3 equal widths */
   }
   /*
 ====================================

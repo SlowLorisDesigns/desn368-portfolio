@@ -158,6 +158,9 @@ IF TIME (after required items; user asked me to remind them):
   inside the element's padding box, so ink past it is cut off.
   Try more padding-inline. Also .rainbow-bold-pop has
   padding-bottom AND a later padding shorthand (shorthand wins).
+- Loris peek (.peek is display: none for now).
+- Card flip (.showcase-before is display: none for now; needs 2
+  faces + backface-visibility, see animation-plan.md).
 6. Required extras: favicon, reflection.html (see REFLECTION NOTES),
    README notes, CHECKLIST.md, test Web3Forms send, deploy check.
 
