@@ -250,7 +250,7 @@ nav img {
 }
 .peek {
   /*peeking Loris gif*/
-  display: none; /* TEMP: hidden until the peek is styled */
+  display: none; /* TEMPORARILY HIDING until I can finish styling the animation*/
 }
 .me {
   width: 40%; /* avatar is 25%, so this is about 12% bigger */
@@ -266,6 +266,23 @@ textarea:focus {
   display: flex;
   flex-direction: column; /* stacked on phones */
   gap: 2em;
+}
+  .showcase-before {
+  display: none;              /* TEMPORARILY HIDDING TILL I HAVE MORE TIME TO COMPLETE IT -  card backs, for the flip animation later */
+}
+.showcase-after img {       /* centering the thumbnails */
+  margin-inline: auto;
+}
+.featured-video iframe {
+  display: block;
+  width: 95%; /* fills the panel */
+  height: auto; /* lets aspect-ratio decide the height */
+  aspect-ratio: 16 / 9; /* YouTube shape */
+  border: 0.11rem solid var(--stroke-1);
+ margin-inline: auto;
+ filter: drop-shadow(
+    -0.26em 0.20em 0.09em rgb(0 0 0 / 0.56)
+  ); 
 }
 /* 
 ==================================
@@ -285,7 +302,12 @@ textarea:focus {
   /*To move labels right*/
   margin-left: auto;
 }
-
+.pink { color: #f992f4; }
+.purple { color: #b899e5; }
+.blue { color: #40a1e0; }
+.light-blue { color: #19c1d5; }
+.green { color: #80dc98; }
+.yellow { color: #ebf799; }
 /*
 =================================
 ========== TEXT STYLES ==========
@@ -360,6 +382,25 @@ textarea:focus {
     drop-shadow(0 0.022em 0.005em #000) drop-shadow(0 -0.022em 0.005em #000)
     drop-shadow(-0.008em 0.06em 0 #192b4b) drop-shadow(0 0.04em 0 #c250ad)
     drop-shadow(0 0.032em 0 #ffff38) drop-shadow(0 0.06em 0 #000);
+}
+.green-bold-pop { /*Sleep By Daylight*/
+  font-family: var(--font-pop);
+  font-size: 1.4em;
+  line-height: 1.34;
+  text-align: center;
+  padding: 0.6em 0.3em; /* room for the outline and push away from video */
+
+  background-image: linear-gradient(0deg, #0ddede 0%, #e3ed61 82.27%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+
+  filter: drop-shadow(0.031em 0 0 #000) drop-shadow(-0.031em 0 0 #000)
+    drop-shadow(0 0.031em 0 #000) drop-shadow(0 -0.031em 0 #000)
+    drop-shadow(0.031em 0 0.005em #000) drop-shadow(-0.031em 0 0.005em #000)
+    drop-shadow(0 0.031em 0.005em #000) drop-shadow(0 -0.031em 0.005em #000)
+    drop-shadow(0 0.07em 0 #000) drop-shadow(0 0.055em 0 #ebf09f)
+    drop-shadow(0 0.109em 0 #000);
 }
 .rainbow-pastel-pop {
   font-family: var(--font-pop);
@@ -501,6 +542,37 @@ textarea:focus {
     drop-shadow(0.025em 0 0.005em #000) drop-shadow(-0.025em 0 0.005em #000)
     drop-shadow(0 0.025em 0.005em #000) drop-shadow(0 -0.025em 0.005em #000)
     drop-shadow(0 0.063em 0 #000);
+}
+  .showcase h3 {
+  font-family: var(--font-gelato);
+  font-size: 2.3em;
+  line-height: 1.05;
+  letter-spacing: -0.05em;
+  width: fit-content; /* allows left-right-mid placement*/
+  padding: 0.2em 0.3em; /* makes space for chonky outline. */
+  margin-inline: auto; /* centers it over the cards */
+word-spacing: 0em;
+
+  filter: drop-shadow(0.031em 0 0 #000) drop-shadow(-0.031em 0 0 #000)
+    drop-shadow(0 0.031em 0 #000) drop-shadow(0 -0.031em 0 #000)
+    drop-shadow(0.031em 0 0.005em #000) drop-shadow(-0.031em 0 0.005em #000)
+    drop-shadow(0 0.031em 0.005em #000) drop-shadow(0 -0.031em 0.005em #000)
+    drop-shadow(0 0.094em 0 #000) drop-shadow(0 0.031em 0 #e5f0ee)
+    drop-shadow(0 0.073em 0 #000);
+}
+.showcase p {
+  font-size: 1em;
+  font-weight: 600;
+  line-height: 1.05;
+  margin-top: 0.5em; /* space between the lines */
+  text-align: center; /* centers the text under each card */
+  text-wrap: balance; /* no lonely words*/
+
+  filter: drop-shadow(0.031em 0 0 #000) drop-shadow(-0.031em 0 0 #000)
+    drop-shadow(0 0.031em 0 #000) drop-shadow(0 -0.031em 0 #000)
+    drop-shadow(0.031em 0 0.005em #000) drop-shadow(-0.031em 0 0.005em #000)
+    drop-shadow(0 0.031em 0.005em #000) drop-shadow(0 -0.031em 0.005em #000)
+    drop-shadow(-0.063em 0.063em 0.021em rgb(0 0 0 / 0.25));
 }
 
 /*
@@ -650,9 +722,6 @@ textarea:focus {
     .cards {
     flex-direction: row; /* side by side */
   }
-  .showcase-before {
-  display: none; /* TEMPORARILY HIDDING TILL I HAVE MORE TIME TO COMPLETE IT -  card backs, for the flip animation later */
-}
   .showcase {
     flex: 1; /* 3 equal widths */
   }
@@ -676,8 +745,11 @@ textarea:focus {
     /*Formatting for "Welcome To"*/
     font-size: 3.5em;
   }
+    .green-bold-pop {
+    font-size: 4em;
+  }
   .rainbow-pastel-pop {
-    font-size: 2.4em;
+    font-size: 2.0em;
   }
   .rainbow-bold-pop {
     /*Formatting for "Be Original, Be You"*/
@@ -716,6 +788,14 @@ textarea:focus {
     font-size: 1.9em;
     text-wrap: balance;
   }
+    .showcase h3 {
+    font-size: 3.2em;
+  }
+  .showcase p {
+  font-size: 1.5em;
+  line-height: 1.1;
+  }
+  
 }
 
 @media (prefers-reduced-motion: reduce) {
