@@ -31,6 +31,10 @@
 
   /*font colors*/
   --text: hsl(169 27% 92%);
+
+  /*Link adjustments*/
+  --link-stroke:
+    0.063em 0 0 #000, -0.063em 0 0 #000, 0 0.063em 0 #000, 0 -0.063em 0 #000;
 }
 
 /*
@@ -62,17 +66,49 @@ img {
   height: auto;
   max-width: 100%;
 }
-a:link {
+
+/*
+====LINKS====
+*/
+:focus-visible {
+  outline: 0.4em dotted #e3ed61;
+  outline-offset: 0.15em;
+}
+p a {
+  font-family: var(--font-pop);
+  font-weight: 550;
+  text-transform: uppercase;
+  text-decoration: none;
+  text-shadow: var(--link-stroke);
+}
+p a:link {
   color: var(--stroke-2);
 }
-a:visited {
+p a:visited {
   color: var(--stroke-1);
 }
-a:hover {
-  color: #ffff4e;
+p a:focus-visible {
+  font-weight: 700;
+  color: #e3ed61;
+  text-shadow:
+    var(--link-stroke),
+    -0.042em 0.083em 0 #ffef59,
+    -0.063em 0.125em 0 #e14775;
 }
-a:active {
+p a:hover {
+  font-weight: 700;
+  color: #ffff4e;
+  text-shadow:
+    var(--link-stroke),
+    -0.042em 0.083em 0 #ff3da7,
+    -0.063em 0.125em 0 #000;
+}
+p a:active {
   color: #ef5cd4;
+  text-shadow:
+    var(--link-stroke),
+    -0.042em 0.083em 0 #ffef59,
+    -0.063em 0.125em 0 #000;
 }
 
 a.cta {
@@ -369,7 +405,7 @@ textarea:focus {
 .friendship summary {
   list-style: none; /* hides triangle*/
   cursor: pointer;
-   width: 60%; /* hover area */
+  width: 60%; /* hover area */
   margin-inline: auto;
 }
 .friendship summary::-webkit-details-marker {
@@ -765,9 +801,11 @@ textarea:focus {
 }
 .claude {
   font-family: var(--font-body); /* Cy Text, easier to read small */
-  font-size: 0.6em;
+  font-size: 0.7em;
   color: var(--text); /* off-white, paints over the rainbow */
-  margin-top: 1em;
+  margin-top: 0.5em; /* more space above on phones */
+  line-height: 1.3em;
+  padding-inline: 0.3em; /* keeps it off the screen edges */
 }
 #about,
 #services,
@@ -783,28 +821,26 @@ textarea:focus {
   font-size: 1.3em;
 }
 
-
 .reflection-page header h1.name {
   font-size: 3.5em;
 }
 #reflection {
-   width: 90%;
-    max-width: 95em;
-    margin-inline: auto;
-    margin-block: 1em 3em;
+  width: 90%;
+  max-width: 95em;
+  margin-inline: auto;
+  margin-block: 1em 3em;
 }
-#reflection li span { 
-  font-size: 1.1em; 
+#reflection li span {
+  font-size: 1.1em;
 }
-#reflection ul { 
-  font-size: 0.9em; 
+#reflection ul {
+  font-size: 0.9em;
 }
 #reflection ol > li {
   margin-bottom: 1.3em; /* space between each question block */
 }
 #reflection li > ul {
- 
-   margin-top: 1.2em; /* space between a question and its answer */
+  margin-top: 1.2em; /* space between a question and its answer */
 }
 /*
 ====================================
@@ -931,7 +967,7 @@ textarea:focus {
     width: 8.5em;
     margin-top: 4em;
   }
-    .friendship summary {
+  .friendship summary {
     width: 40%;
   }
   /* 
@@ -973,28 +1009,28 @@ textarea:focus {
   .showcase {
     flex: 1; /* 3 equal widths */
   }
-  
-.reflection-page header h1.name {
-  font-size: 6em;
-}
-#reflection {
-   width: 60%;
+
+  .reflection-page header h1.name {
+    font-size: 6em;
+  }
+  #reflection {
+    width: 60%;
     max-width: 65em;
     margin-inline: auto;
     margin-block: 2em 6em;
-}
-#reflection li span { 
-  font-size: 1.6em; 
-}
-#reflection ul { 
-  font-size: 1.1em; 
-}
-#reflection ol > li {
-  margin-bottom: 1.2em; /* space between each question block */
-}
-#reflection li > ul {
-  margin-bottom: 1.2em; /* space between a question and its answer */
-}
+  }
+  #reflection li span {
+    font-size: 1.6em;
+  }
+  #reflection ul {
+    font-size: 1.1em;
+  }
+  #reflection ol > li {
+    margin-bottom: 1.2em; /* space between each question block */
+  }
+  #reflection li > ul {
+    margin-bottom: 1.2em; /* space between a question and its answer */
+  }
   /*
 ====================================
 ============ UTILITIES =============
@@ -1054,8 +1090,10 @@ textarea:focus {
     font-size: 3em;
   }
   .claude {
-  font-size: 0.83em;
-}
+    font-size: 0.83em;
+    margin-top: 1em;
+    padding-inline: 0;
+  }
   .panel-label.left {
     margin-left: -3rem; /* cancels the section's 1rem padding */
     margin-top: -8rem;

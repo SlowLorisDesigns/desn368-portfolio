@@ -432,6 +432,21 @@ end of each session and add new items):
     updates. Page sheet goes AFTER shared.css so its tweaks win.
   - Plan: apply this when the class portfolio becomes the real
     portfolio site (after the quarter).
+- TEXT-SHADOW vs FILTER DROP-SHADOW:
+  - Gradient text needs `filter: drop-shadow()` (spaces, offsets
+    STACK, so write step differences). But filter also outlines
+    the focus outline + everything the element draws.
+  - Solid-color text can use `text-shadow` (commas, offsets from
+    the text, so use Figma's numbers directly; first listed = on
+    top, so stroke first). Only touches the letters.
+- :visited can only change COLORS, and uses the unvisited color's
+  opacity. Gradient text (color: transparent) can't show a visited
+  change at all, which is why the links are solid colors.
+- Focus box = `outline` in `:focus-visible` (style, color,
+  outline-offset, border-radius). Never `outline: none` without a
+  replacement.
+- CSS variables can hold ANY value, even a whole shadow list
+  (`--link-stroke`).
 - CENTERING: `text-align: center` centers text INSIDE a wide box.
   `margin-inline: auto` centers the BOX itself (needs a set width,
   `fit-content`, or a block img). A fit-content box has no spare
