@@ -139,7 +139,14 @@ STILL TO DO (user's list, 12-14):
 3. The real friendship test (GIF on open, button fades ~7s, robot
    pops in ~7.5s; see animation-plan.md).
 4. Link styles from the mockup (a:link etc. are placeholders).
-5. Sticky nav (NOT required; user wants it).
+5. Sticky nav: POSTPONED until the user is allowed to use JS
+   (user's call, 12-15). Goal: Amazon-style nav that hides on
+   scroll down and reappears as soon as you scroll up ("less in
+   your face" for this kind of page). Pure CSS can't detect scroll
+   direction (scroll-state container queries are Chrome-only).
+   Gotcha: the nav is inside #hero, and sticky only sticks while
+   its parent is on screen, so it must move out of #hero first
+   (then redo the big-monitor alignment).
 6. Mobile footer still looks rough (tried text-wrap: balance).
 Plus the IF TIME list below (chopped letter edges, card flip),
 cleanup (call-back.png, empty root script.js), 120em big-monitor
@@ -348,6 +355,12 @@ Decisions / notes:
 Cheat sheet (user asked me to keep this; give a rundown at the
 end of each session and add new items):
 - Ctrl+H: find & replace (one or all)
+- Ctrl+Shift+H: find & replace across ALL FILES in the project.
+  Example: "Last updated" date on every page's footer → search
+  `December 13th, 2026` → replace with the new date → Replace All.
+  Do it twice: once for the visible date, once for the
+  `datetime="2026-12-13"` value. (A footer written once for every
+  page needs JS or templates/WordPress later.)
 - Shift+Alt+F: format file / fix indents
 - Ctrl+, : settings
 - Esc: dismiss a suggestion
@@ -394,6 +407,31 @@ end of each session and add new items):
     thing being pinned needs it.
   - Bonus: `rotate` doesn't work on a plain inline span, but a
     child of a flex box acts like a block, so it works there.
+- READING SELECTORS (spaces matter!):
+  | Selector | Means |
+  |---|---|
+  | `h1.name` (NO space) | an h1 that HAS the class name |
+  | `h1 .name` (space) | something with class name INSIDE an h1 |
+  | `#reflection header` | a header INSIDE #reflection |
+  | `li > span` | a span DIRECTLY inside an li (child only) |
+  Read right to left: the LAST part is what gets styled; the rest
+  says where it lives. Size not changing? List every rule that
+  sets that property on the element (check its classes too, like
+  `.large`), then see which is stronger, or later in the file.
+  Media queries sit at the END, so they win ties on desktop.
+- IDs are ONE per page. To style just one page, put a class on
+  its body (`<body class="reflection-page">`) and start the
+  selector with it (`.reflection-page h1.name`).
+- MULTI-PAGE CSS: shared.css + page sheets.
+  - shared.css = the BASE, written once: variables, fonts, base
+    rules, .panel, text styles (e.g. .rainbow-bright-pop).
+  - page sheet (reflection.css) = only that page's DIFFERENCES
+    (size, spacing, position), e.g.
+    `.reflection-page .rainbow-bright-pop { font-size: 2em; }`
+  - LINK both, never copy: change a color once, every page
+    updates. Page sheet goes AFTER shared.css so its tweaks win.
+  - Plan: apply this when the class portfolio becomes the real
+    portfolio site (after the quarter).
 - CENTERING: `text-align: center` centers text INSIDE a wide box.
   `margin-inline: auto` centers the BOX itself (needs a set width,
   `fit-content`, or a block img). A fit-content box has no spare
