@@ -239,6 +239,13 @@ nav img {
   /*Formatting specifically for the images inside the nav*/
   width: 90%; /* 90% of its slot within the list items - must target img avoid it being 90% of the images size */
   margin-inline: auto; /* centers the icon in its slot */
+  transform-origin: 50% 100%; /* wiggles from the bottom, like it's sitting */
+  transition: scale 0.3s ease;
+}
+nav a:hover img, /*Nav wiggle and grow*/
+nav a:focus-visible img {
+  scale: 1.1;
+  animation: shake-bottom 0.6s ease-in-out;
 }
 #about {
   margin-top: 1em; /* only About, so the other sections keep 2em */
@@ -972,6 +979,32 @@ textarea:focus {
   } /* nudge until it sits in the middle of the robot's space */
 }
 
+@keyframes shake-bottom {
+  /*For the nav buttons*/
+  0%,
+  100% {
+    rotate: 0deg;
+  }
+  10% {
+    rotate: 2deg;
+  }
+  20%,
+  40%,
+  60% {
+    rotate: -4deg;
+  }
+  30%,
+  50%,
+  70% {
+    rotate: 4deg;
+  }
+  80% {
+    rotate: -2deg;
+  }
+  90% {
+    rotate: 2deg;
+  }
+}
 /*
 ====================================
 == 8. MEDIA QUERIES (always last) ==
@@ -1307,5 +1340,12 @@ textarea:focus {
   }
   .result p {
     position: static;
+  }
+  nav img {
+    transition: none;
+  }
+  nav a:hover img,
+  nav a:focus-visible img {
+    animation: none;
   }
 }
