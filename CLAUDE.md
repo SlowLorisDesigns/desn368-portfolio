@@ -280,6 +280,10 @@ Don't-forget list (user asked me to track these):
   3. `@media (prefers-reduced-motion: reduce)` at the very bottom
      with `html { scroll-behavior: auto; }` (all animations get
      turned off here too).
+  4. Label each query's section header with its screen size
+     (e.g. `/* ===== TABLET (40em) ===== */`, `/* ===== DESKTOP
+     (64em) ===== */`) so it's obvious when you're inside one
+     (user's idea, 12-15).
 - Figma frame is 3178 wide but treated as 1200: Figma value ÷ 2.65
   = real px, ÷ 16 = em.
 - TEXT STYLE RECIPE (worked perfectly on .sherbert-bold-pop):
@@ -362,6 +366,10 @@ end of each session and add new items):
   `datetime="2026-12-13"` value. (A footer written once for every
   page needs JS or templates/WordPress later.)
 - Shift+Alt+F: format file / fix indents
+- "Am I inside a media query?" → turn on Sticky Scroll (Ctrl+,
+  → search "sticky scroll"): the `@media … {` line stays pinned
+  at the top while you're inside it. The breadcrumbs bar above
+  the code also shows `portfolio.css › @media … › .rule`.
 - Ctrl+, : settings
 - Esc: dismiss a suggestion
 - Type a tag, then Enter right away: cursor lands between open
@@ -453,6 +461,18 @@ end of each session and add new items):
   (0), panel (1, position: relative), hands in front (2). Don't
   give the wrapper a z-index, or its kids can't split around
   the panel.
+- ANIMATION TRICKS (friendship test, 12-15):
+  - `animation: name 0.5s 7.5s both;` = lasts 0.5s, WAITS 7.5s,
+    stays hidden while waiting (both) and keeps the end look.
+  - Glitch OUT = the same keyframe + `reverse`. Write it once.
+  - Several animations on one element: comma-separated. They must
+    animate DIFFERENT properties (e.g. `top` + `translate`), or the
+    later one wins.
+  - `.friendship[open] .x { animation… }` starts the clock when
+    the details box opens, not on page load.
+  - Swap two texts cleanly: OUT first, then IN starts when OUT ends.
+  - Absolute = takes no space. Use it on the thing that should
+    float/overlap; keep the tall thing in the flow so it saves room.
 - CSS variables can hold ANY value, even a whole shadow list
   (`--link-stroke`).
 - CENTERING: `text-align: center` centers text INSIDE a wide box.

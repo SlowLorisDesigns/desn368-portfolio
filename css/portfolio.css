@@ -417,6 +417,9 @@ textarea:focus {
 #curiosity {
   text-align: center;
 }
+.friendship[open] summary {
+  display: none; /* button disappears once clicked */
+}
 .friendship summary {
   list-style: none; /* hides triangle*/
   cursor: pointer;
@@ -430,9 +433,7 @@ textarea:focus {
   width: 100%;
   margin-inline: auto; /* centers the test button */
 }
-.friendship[open] + .robot-warning {
-  display: none; /* hides "Totally legit" once the test is open */
-}
+
 #curiosity p {
   margin-top: 1em; /* space between each text block */
 }
@@ -445,6 +446,39 @@ textarea:focus {
 .friendship summary:hover img,
 .friendship summary:focus-visible img {
   scale: 1.05; /* grows like your other links */
+}
+.friendship[open] + .robot-warning {
+  animation: glitch-in 0.4s 8.2s reverse both; /* "Totally legit" glitches away */
+}
+.friendship[open] .test-run {
+  animation:
+    activate 0.6s ease-out both,
+    glitch-in 0.4s 7s reverse both;
+}
+.friendship[open] .robot {
+  animation: glitch-in 0.5s 7.5s both;
+}
+.friendship[open] .result p {
+  animation: glitch-in 0.5s 8.6s both;
+}
+.result img {
+  width: 60%; /* same width as the button, so the GIF lands in its spot */
+  margin-inline: auto;
+}
+.result {
+  position: relative; /* the robot is placed inside this */
+}
+.test-run {
+  position: absolute; /*Re-added robot to flow and changed the button be absolute, since he was ending up in the footer*/
+  top: 0;
+  left: 0;
+  right: 0;
+}
+.result p {
+  position: absolute; /*no longer takes space, so the area is now the size of the robot */
+  top: 100%; /*starts in the same place totally legit does */
+  left: 0;
+  right: 0; /*align center still works, because it's 100% */
 }
 /* 
 ==================================
@@ -595,11 +629,11 @@ textarea:focus {
   line-height: 1.35;
   letter-spacing: 0.08em;
   text-align: center;
-  width: fit-content; /* gradient lands on the text, not empty space */
-  margin-inline: auto; /* centers the box */
-  padding: 0.2em 0.3em; /* room for the outline */
-  text-wrap: balance; /* evens out the line lengths */
-  word-spacing: 0.3em; /*extra space between words*/
+  width: fit-content; /*gradient is only on the text */
+  margin-inline: auto; /* centered */
+  padding: 0.2em 0.3em; /* extra space for the outline*/
+  text-wrap: balance; /* makes the text sit evenly */
+  word-spacing: 0.3em; /*wider space, cause robots*/
 
   background-image: linear-gradient(
     270deg,
@@ -825,9 +859,11 @@ textarea:focus {
 #about,
 #services,
 #projects,
-#contact,
-#curiosity {
+#contact {
   padding-bottom: 2em;
+}
+#curiosity {
+  padding-bottom: 5.5em;
 }
 #about {
   padding-top: 1.5em;
@@ -882,23 +918,60 @@ textarea:focus {
   0%,
   15% {
     translate: -60% 0;
-  } /* hidden behind the panel */
+  } /* hiding */
   30%,
   75% {
     translate: 0 0;
-  } /* peeking (your final spot) */
+  } /* peeking final spot */
   90%,
   100% {
     translate: -60% 0;
-  } /* back in hiding */
+  } /* hiding again */
 }
 
 .peek-body {
   animation: peek-body 6s ease-in-out infinite;
 }
-.peek-hands {
-  animation: peek-hands 6s ease-in-out infinite;
+@keyframes glitch-in {
+  0% {
+    opacity: 0;
+    translate: 0 0;
+    transform: skewX(0);
+  }
+  20% {
+    opacity: 1;
+    translate: -0.3em 0;
+    transform: skewX(12deg);
+  }
+  40% {
+    opacity: 0.3;
+    translate: 0.3em 0;
+    transform: skewX(-8deg);
+  }
+  60% {
+    opacity: 1;
+    translate: -0.15em 0;
+    transform: skewX(4deg);
+  }
+  80% {
+    opacity: 0.6;
+    translate: 0.15em 0;
+  }
+  100% {
+    opacity: 1;
+    translate: 0 0;
+    transform: skewX(0);
+  }
 }
+@keyframes activate {
+  from {
+    top: 0;
+  }
+  to {
+    top: 40%;
+  } /* nudge until it sits in the middle of the robot's space */
+}
+
 /*
 ====================================
 == 8. MEDIA QUERIES (always last) ==
@@ -1006,6 +1079,7 @@ textarea:focus {
   .friendship summary {
     width: 40%;
   }
+
   /* 
 ====================================
 ======= REUSABLE COMPONENTS  =======
@@ -1082,6 +1156,9 @@ textarea:focus {
     top: 0;
     left: 0;
     width: 93%;
+  }
+  .result img {
+    width: 40%;
   }
   /*
 ====================================
@@ -1213,5 +1290,22 @@ textarea:focus {
   }
   .friendship img {
     transition: none;
+  }
+  .friendship[open] .test-run {
+    display: none;
+  } /* skip straight to the result */
+  .robot {
+    position: static;
+  }
+  .friendship[open] .robot,
+  .friendship[open] .result p,
+  .friendship[open] + .robot-warning {
+    animation: none;
+  }
+  .friendship[open] + .robot-warning {
+    display: none;
+  }
+  .result p {
+    position: static;
   }
 }
