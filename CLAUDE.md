@@ -116,7 +116,37 @@ opening. If the title bar ends up hidden above the screen, add
 scroll-margin-top. User is moving to a NEW project (about 4 days);
 the list below is still open for the field guide.
 
-**⭐⭐⭐ START HERE (PORTFOLIO) — 2026-12-14, overnight. SUBMITTED ✔
+**⭐⭐⭐⭐ START HERE (PORTFOLIO) — 2026-12-15 end. SUBMITTED ✔ and
+polished. Page looks complete; everything left is bonus.**
+DONE 12-15: reflection.html (questions = span, answers nested
+inside each li, spacing via `ol > li` / `li > ul`, body class
+.reflection-page for its h1), thanks.html styled, link states
+(solid colors + Superpop + text-shadow stroke via --link-stroke
+variable; visited works because no gradient), focus outline,
+mobile footer + .claude spacing, nav comment, loris peek
+(animated body slide, .peek overflow: hidden clips it at the
+panel edge; a.cta position/z-index + overflow now in BASE rules),
+.cta-wrap:has() hover grow, friendship test (summary hides on
+open, test.gif slides down with `activate` (top) + glitch-out at
+7s, robot glitch-in 7.5s (in flow), OH NO!! absolute top: 100%
+swaps with Totally legit at 8.2/8.6s, reduced-motion fallbacks),
+nav loris hover = scale + shake-bottom (rotate, origin bottom),
+8-direction outlines (octagon, no blur) on .rainbow-bold-pop,
+.sherbert-bold-pop, .name; label span padding 0 0.3em (swash
+clipping). -webkit-text-stroke tested: rejected (eats the
+gradient). call-back.png deleted; root script.js KEPT (user's
+robot project will use it later). CHECKLIST all ticked, README +
+date updated, committed.
+NEXT (bonus):
+1. Card flip (user wants it, ~30–45 min simple version): wrap
+   .showcase-before + the .showcase-after link in <div class="flip">
+   per card, stack faces, backface-visibility: hidden, rotateY
+   keyframe on animation-timeline: view() inside @supports,
+   reduced motion = front only. Full plan (alternating directions)
+   in animation-plan.md is 1h+.
+2. Sticky hide/show nav: postponed until JS (see below).
+
+**⭐⭐⭐ (older) — 2026-12-14, overnight. SUBMITTED ✔
 (on time). Teacher may grade today; keep pushing improvements.**
 DONE since the nap: moon + "...Or Whatever" text, nav flex row
 (moved INSIDE #hero so its % matches the CTA on big monitors),
