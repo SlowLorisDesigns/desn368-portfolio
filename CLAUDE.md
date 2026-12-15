@@ -445,6 +445,14 @@ end of each session and add new items):
 - Focus box = `outline` in `:focus-visible` (style, color,
   outline-offset, border-radius). Never `outline: none` without a
   replacement.
+- `:has()` = "the parent THAT HAS ...":
+  `.cta-wrap:has(a.cta:hover) { scale: 1.03; }` grows the whole
+  group (CTA + loris + moon) when only the link is hovered, so
+  layered images stay lined up (no seams).
+- LAYERS: z-index only works on positioned elements. Body behind
+  (0), panel (1, position: relative), hands in front (2). Don't
+  give the wrapper a z-index, or its kids can't split around
+  the panel.
 - CSS variables can hold ANY value, even a whole shadow list
   (`--link-stroke`).
 - CENTERING: `text-align: center` centers text INSIDE a wide box.

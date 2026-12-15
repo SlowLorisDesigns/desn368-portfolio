@@ -111,12 +111,12 @@ p a:active {
     -0.063em 0.125em 0 #000;
 }
 
-a.cta {
+.cta-wrap {
   transition: scale 0.3s ease;
 }
-a.cta:hover,
-a.cta:focus-visible {
-  scale: 1.03; /* CTA grows a little when touched */
+.cta-wrap:has(a.cta:hover),
+.cta-wrap:has(a.cta:focus-visible) {
+  scale: 1.03; /* the whole group grows together */
 }
 .cta-tag {
   /*THIS IS ONLY FOR THE MOON - If you want to adjust the text, go to ct-tag-text below*/
@@ -365,8 +365,23 @@ form button:focus-visible {
   ); /* soft circle shadow */
 }
 .peek {
-  /*peeking Loris gif*/
-  display: none; /* TEMPORARILY HIDING until I can finish styling the animation*/
+  position: absolute; /* absolute on the cta to allow for custom placement*/
+  top: 11%;
+  left: 90%; /* roughly where it's placed from the left*/
+  width: 12%;
+  aspect-ratio: 1; /* square, because of the clear space */
+}
+.peek img {
+  position: absolute; /* stacking hands and loris */
+  top: 0;
+  left: 0;
+  width: 100%;
+}
+.peek-body {
+  z-index: 0; /* this lets the loris hide behind the cta and not block it */
+}
+.peek-hands {
+  z-index: 2; /* this lets the hands stay in front - on TOP of the CTA */
 }
 .me {
   width: 40%; /* avatar is 25%, so this is about 12% bigger */
@@ -863,6 +878,27 @@ textarea:focus {
 .avatar {
   animation: swirl-in 1.5s ease-out both;
 }
+@keyframes peek-body {
+  0%,
+  15% {
+    translate: -60% 0;
+  } /* hidden behind the panel */
+  30%,
+  75% {
+    translate: 0 0;
+  } /* peeking (your final spot) */
+  90%,
+  100% {
+    translate: -60% 0;
+  } /* back in hiding */
+}
+
+.peek-body {
+  animation: peek-body 6s ease-in-out infinite;
+}
+.peek-hands {
+  animation: peek-hands 6s ease-in-out infinite;
+}
 /*
 ====================================
 == 8. MEDIA QUERIES (always last) ==
@@ -990,6 +1026,8 @@ textarea:focus {
   a.cta {
     /*Call to Action background border shape*/
     border-radius: 1.5rem 1rem 9.5rem 1.5rem;
+    position: relative; /* Needed, so loris can be absolute and use the z-index */
+    z-index: 1;
   }
 
   .cta-tag {
@@ -1030,6 +1068,20 @@ textarea:focus {
   }
   #reflection li > ul {
     margin-bottom: 1.2em; /* space between a question and its answer */
+  }
+  .peek {
+    position: absolute; /* absolute on the cta to allow for custom placement*/
+    top: 2%;
+    left: 90%; /* roughly where it's placed from the left*/
+    width: 12%;
+    aspect-ratio: 1; /* square, because of the clear space */
+    overflow: hidden; /* anything to the left of the hands doesn't show up */
+  }
+  .peek img {
+    position: absolute; /* stacking hands and loris */
+    top: 0;
+    left: 0;
+    width: 93%;
   }
   /*
 ====================================
@@ -1150,13 +1202,16 @@ textarea:focus {
   .avatar {
     animation: none;
   }
-  a.cta {
+  .peek-body {
+    animation: none;
+  }
+  .cta-wrap {
     transition: none;
-    form button {
-      transition: none;
-    }
-    .friendship img {
-      transition: none;
-    }
+  }
+  form button {
+    transition: none;
+  }
+  .friendship img {
+    transition: none;
   }
 }
