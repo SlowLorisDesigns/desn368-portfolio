@@ -207,6 +207,8 @@ a.cta {
   padding: 0.5rem; /*Empty Space AROUND "Don't Let your Dreams" - adjusthing this may require curve adjust*/
   text-align: center;
   text-decoration: none; /*Links within the C2 Have their own style and no decoration*/
+  position: relative; /* Needed, so loris can be absolute and use the z-index */
+  z-index: 1;
 }
 
 .cta span {
@@ -344,11 +346,11 @@ form button:focus-visible {
   padding: 1em 1em;
 }
 .panel-label.left {
-  margin-left: -2.5rem; /* cancels the section's 1rem padding */
+  margin-left: -3.2rem; /* cancels the section's 1rem padding */
   margin-top: -4.6rem;
 }
 .panel-label.right {
-  margin-right: -2.5rem;
+  margin-right: -3.2rem;
   margin-top: -4.6rem;
 }
 .panel-label.mid {
@@ -377,6 +379,7 @@ form button:focus-visible {
   left: 90%; /* roughly where it's placed from the left*/
   width: 12%;
   aspect-ratio: 1; /* square, because of the clear space */
+  overflow: hidden; /* anything to the left of the hands doesn't show up */
 }
 .peek img {
   position: absolute; /* stacking hands and loris */
@@ -575,10 +578,10 @@ textarea:focus {
   padding: 0.2em 0.3em; /*Give breathing room to avoid clipping of design*/
 
   /* Stroke with the stacked pink and black shadows */
-  filter: drop-shadow(0.06em 0 0 #000) drop-shadow(-0.06em 0 0 #000)
-    drop-shadow(0 0.06em 0 #000) drop-shadow(0 -0.06em 0 #000)
-    drop-shadow(0.022em 0 0.005em #000) drop-shadow(-0.022em 0 0.005em #000)
-    drop-shadow(0 0.022em 0.005em #000) drop-shadow(0 -0.022em 0.005em #000)
+  filter: drop-shadow(0.034em 0 0 #000) drop-shadow(-0.034em 0 0 #000)
+    drop-shadow(0 0.034em 0 #000) drop-shadow(0 -0.034em 0 #000)
+    drop-shadow(0.024em 0.024em 0 #000) drop-shadow(-0.024em -0.024em 0 #000)
+    drop-shadow(0.024em -0.024em 0 #000) drop-shadow(-0.024em 0.024em 0 #000)
     drop-shadow(0 0.07em 0 #000) drop-shadow(0 0.055em 0 #c05bd0)
     drop-shadow(0 0.11em 0 #000);
 }
@@ -602,10 +605,10 @@ textarea:focus {
   white-space: nowrap; /*Force it to stay on one line no matter what*/
 
   /* stroke, then the stacked shadows */
-  filter: drop-shadow(0.022em 0 0 #000) drop-shadow(-0.022em 0 0 #000)
-    drop-shadow(0 0.022em 0 #000) drop-shadow(0 -0.022em 0 #000)
-    drop-shadow(0.022em 0 0.005em #000) drop-shadow(-0.022em 0 0.005em #000)
-    drop-shadow(0 0.022em 0.005em #000) drop-shadow(0 -0.022em 0.005em #000)
+  filter: drop-shadow(0.018em 0 0 #000) drop-shadow(-0.018em 0 0 #000)
+    drop-shadow(0 0.018em 0 #000) drop-shadow(0 -0.018em 0 #000)
+    drop-shadow(0.013em 0.013em 0 #000) drop-shadow(-0.013em -0.013em 0 #000)
+    drop-shadow(0.013em -0.013em 0 #000) drop-shadow(-0.013em 0.013em 0 #000)
     drop-shadow(-0.008em 0.06em 0 #192b4b) drop-shadow(0 0.04em 0 #c250ad)
     drop-shadow(0 0.032em 0 #ffff38) drop-shadow(0 0.06em 0 #000);
 }
@@ -712,10 +715,10 @@ textarea:focus {
   color: transparent;
   padding: 0.3em 0.15em;
 
-  filter: drop-shadow(0.061em 0 0 #000) drop-shadow(-0.061em 0 0 #000)
-    drop-shadow(0 0.061em 0 #000) drop-shadow(0 -0.061em 0 #000)
-    drop-shadow(0.061em 0 0.005em #000) drop-shadow(-0.061em 0 0.005em #000)
-    drop-shadow(0 0.061em 0.005em #000) drop-shadow(0 -0.061em 0.005em #000)
+  filter: drop-shadow(0.05em 0 0 #000) drop-shadow(-0.05em 0 0 #000)
+    drop-shadow(0 0.05em 0 #000) drop-shadow(0 -0.05em 0 #000)
+    drop-shadow(0.036em 0.036em 0 #000) drop-shadow(-0.036em -0.036em 0 #000)
+    drop-shadow(0.036em -0.036em 0 #000) drop-shadow(-0.036em 0.036em 0 #000)
     drop-shadow(-0.011em 0.083em 0 #192b4b) drop-shadow(0 0.056em 0 #c250ad)
     drop-shadow(0 0.044em 0 #ffff38) drop-shadow(0 0.083em 0 #000);
 }
@@ -788,7 +791,7 @@ textarea:focus {
 .panel-label span {
   /*Text settings for Section labels, Services, Featured, Projects...*/
   display: block;
-  padding: 0 0.1em; /* removes .name's tall top/bottom padding */
+  padding: 0 0.3em; /* removes .name's tall top/bottom padding */
   line-height: 1.3; /* optical centering: shadows add weight below */
   font-size: 2em;
 }
@@ -1133,8 +1136,6 @@ textarea:focus {
   a.cta {
     /*Call to Action background border shape*/
     border-radius: 1.5rem 1rem 9.5rem 1.5rem;
-    position: relative; /* Needed, so loris can be absolute and use the z-index */
-    z-index: 1;
   }
 
   .cta-tag {
@@ -1182,7 +1183,6 @@ textarea:focus {
     left: 90%; /* roughly where it's placed from the left*/
     width: 12%;
     aspect-ratio: 1; /* square, because of the clear space */
-    overflow: hidden; /* anything to the left of the hands doesn't show up */
   }
   .peek img {
     position: absolute; /* stacking hands and loris */
@@ -1257,11 +1257,11 @@ textarea:focus {
     padding-inline: 0;
   }
   .panel-label.left {
-    margin-left: -3rem; /* cancels the section's 1rem padding */
+    margin-left: -3.8rem; /* cancels the section's 1rem padding */
     margin-top: -8rem;
   }
   .panel-label.right {
-    margin-right: -3rem;
+    margin-right: -3.8rem;
     margin-top: -8rem;
   }
   .panel-label.mid {
@@ -1270,7 +1270,7 @@ textarea:focus {
   .panel-label span {
     /*Category label font settings*/
     font-size: 4em;
-    padding: 0em 0.1em; /* removes .name's tall top/bottom padding */
+    padding: 0em 0.3em; /* removes .name's tall top/bottom padding */
     line-height: 1.3;
   }
   #about h2 {
